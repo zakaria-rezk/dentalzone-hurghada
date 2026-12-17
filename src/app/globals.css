@@ -306,3 +306,50 @@
   pointer-events: none;
   background: radial-gradient(115% 85% at 55% 42%, transparent 34%, var(--color-porcelain) 82%);
 }
+
+/* Craft pass: one motion language and the small things you feel but do not name */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 560ms;
+  --dur-4: 900ms;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-ember-500) 26%, transparent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.btn,
+.link-underline,
+a,
+button {
+  transition-duration: var(--dur-2);
+  transition-timing-function: var(--ease-out);
+}
+
+.btn {
+  transition-property: background-color, color, border-color, box-shadow, transform;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
