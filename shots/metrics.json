@@ -1,0 +1,16 @@
+{
+ "hero_1440": {
+  "scrollW": 1440,
+  "clientW": 1440,
+  "h": 16627,
+  "dir": "rtl",
+  "lang": "ar"
+ },
+ "hero_390": {
+  "scrollW": 390,
+  "clientW": 390,
+  "h": 26931,
+  "dir": "rtl",
+  "lang": "ar"
+ }
+}
