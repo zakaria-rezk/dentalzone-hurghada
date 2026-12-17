@@ -141,6 +141,30 @@ function PhotoStage({ src, side, tint }: { src: string; side: 1 | -1; tint: stri
   );
 }
 
+/** A soft dark halo behind the form: without it the white crown dissolves into the cream page. */
+function Backdrop() {
+  const tex = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 512;
+    const ctx = c.getContext("2d")!;
+    const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 250);
+    g.addColorStop(0, "rgba(32,42,58,0.07)");
+    g.addColorStop(0.5, "rgba(32,42,58,0.045)");
+    g.addColorStop(1, "rgba(32,42,58,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  return (
+    <mesh position={[0, 0.1, -1.6]} scale={[2.5, 2.5, 1]}>
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
+
 function ContactShadow() {
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
@@ -168,6 +192,7 @@ function ContactShadow() {
 /** The section is already there; the camera only moves in to it and back out. */
 function CameraRig({ focus }: { focus: React.MutableRefObject<THREE.Vector3> }) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const compact = useThree((s) => s.size.width < 768);
   const aim = useRef(new THREE.Vector3());
   const pos = useRef(new THREE.Vector3(0, 0, 6.6));
 
@@ -175,7 +200,8 @@ function CameraRig({ focus }: { focus: React.MutableRefObject<THREE.Vector3> }) 
     const p = heroScroll.p;
     const k = THREE.MathUtils.smoothstep(p, 0.16, 0.5);
     const back = THREE.MathUtils.smoothstep(p, 0.82, 0.97);
-    const d = THREE.MathUtils.lerp(THREE.MathUtils.lerp(6.6, 5.0, k), 6.6, back);
+    const near = compact ? 4.55 : 3.55;
+    const d = THREE.MathUtils.lerp(THREE.MathUtils.lerp(6.6, near, k), 6.6, back);
     const f = focus.current;
     aim.current.set(f.x * 0.6, f.y * 0.5, f.z);
     pos.current.set(f.x * 0.55, f.y * 0.42, d);
@@ -265,7 +291,8 @@ function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: 
   }, []);
 
   /** The section is cut once, perpendicular to the scan's long axis, and never moves. */
-  const localPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT_Y), []);
+  const [cut, setCut] = useState(CUT_Y);
+  const localPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), -cut), [cut]);
   const clipPlane = useMemo(() => new THREE.Plane(), []);
 
   const ceramic = useMemo(
@@ -351,7 +378,7 @@ function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: 
         const enamel = new THREE.MeshPhysicalMaterial({
           clippingPlanes: [clipPlane],
           clipShadows: true,
-          color: new THREE.Color(plain ? "#fffaf3" : "#fff5e4"),
+          color: new THREE.Color(plain ? "#fdf6ea" : "#f7eedd"),
           normalMap: src.normalMap ?? null,
           normalScale: new THREE.Vector2(2.2, 2.2),
           roughness: 0.34,
@@ -384,7 +411,7 @@ function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: 
   const aim = useMemo(() => new THREE.Vector3(), []);
   const tmpQ = useMemo(() => new THREE.Quaternion(), []);
   const compact = size.width < 520;
-  const baseScale = compact ? 1.0 : 1.02;
+  const baseScale = compact ? 1.12 : 1.02;
   const baseX = compact ? -side * 1.02 : side * 0.42;
 
   useFrame((state) => {
@@ -398,30 +425,31 @@ function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: 
     const idle = reduced() ? 0 : 1;
     if (model) {
       clipPlane.copy(localPlane).applyMatrix4(model.matrixWorld);
-      focus.current.set(0, CUT_Y, 0).applyMatrix4(model.matrixWorld);
+      focus.current.set(0, cut, 0).applyMatrix4(model.matrixWorld);
     }
     // the tooth's own axis (local +y) turns to meet the viewer as the flight comes in
     const k = THREE.MathUtils.smoothstep(p, 0.08, 0.48);
     const sway = Math.sin(t * 0.34) * 0.1 * idle;
     aim
       .set(
-        THREE.MathUtils.lerp(0.62 + px * 0.1 + sway, 0.66, k),
-        THREE.MathUtils.lerp(0.4 - py * 0.08, 0.42, k),
-        THREE.MathUtils.lerp(0.66, 0.62, k),
+        THREE.MathUtils.lerp(0.34 + px * 0.1 + sway, 0.3, k),
+        THREE.MathUtils.lerp(0.86 - py * 0.08, 0.6, k),
+        THREE.MathUtils.lerp(-0.38, -0.75, k),
       )
       .normalize();
     tmpQ.setFromUnitVectors(UP, aim);
     g.quaternion.slerp(tmpQ, 0.1);
     // phones: sit beside the portrait at rest, drift toward centre as the section opens and grows
-    const tx = compact ? baseX + side * p * 1.3 : baseX;
-    const ty = compact ? -0.32 - p * 0.22 : 0.02 + p * 0.34;
+    const m = Math.min(1, p * 1.6);
+    const tx = compact ? THREE.MathUtils.lerp(baseX, side * 0.12, m) : baseX;
+    const ty = compact ? THREE.MathUtils.lerp(-0.5, -0.28, m) : 0.02 + p * 0.34;
     g.position.x = THREE.MathUtils.lerp(g.position.x, tx + px * 0.2, 0.05);
     g.position.y = THREE.MathUtils.lerp(
       g.position.y,
       ty - py * 0.09 + Math.sin(t * 0.85) * 0.07 * idle,
       0.06,
     );
-    const s = baseScale * (1 + p * (compact ? 0.12 : 0.14));
+    const s = baseScale * (1 + p * (compact ? 0.16 : 0.14));
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, s, 0.08));
 
     if (form.current && !reduced()) form.current.rotation.z = 0.16 + Math.sin(t * 0.34) * 0.05;
@@ -433,7 +461,7 @@ function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: 
         {model && xform ? (
           <group scale={xform.s} position={xform.p}>
             <primitive object={model} />
-            <ToothSection />
+            <ToothSection cut={cut} />
           </group>
         ) : null}
         {!model && !plain && <mesh geometry={core} material={dentine} scale={[0.86, 0.9, 0.86]} position={[0, -0.015, 0]} />}
@@ -487,7 +515,7 @@ export default function HeroCanvas({
       {/* rim: on desktop it does the silhouette work, tracing the cervical line and the roots */}
       <directionalLight
         position={transparent ? [-2.8, 2.4, -3.6] : [-3.2, 1.6, -4.2]}
-        intensity={transparent ? 2.1 : 3.35}
+        intensity={transparent ? 2.6 : 6.4}
         color={transparent ? "#eef6ff" : "#fff1dd"}
       />
       {transparent ? null : <directionalLight position={[2.4, -1.2, 2.6]} intensity={0.7} color="#ffe9cf" />}
