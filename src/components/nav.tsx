@@ -44,6 +44,14 @@ export default function Nav({
   }, []);
 
   useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -211,6 +219,7 @@ export default function Nav({
               <a
                 key={item.id}
                 href={`${base}${item.href}`}
+                onClick={() => setOpen(false)}
                 className="flex items-baseline justify-between border-b border-line/70 py-3.5"
                 style={{
                   opacity: open ? 1 : 0,
