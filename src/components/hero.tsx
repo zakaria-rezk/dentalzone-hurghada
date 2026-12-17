@@ -160,7 +160,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             ) : null}
           </div>
 
-          <div className="shell relative z-10 flex w-full flex-col pb-8 pt-[calc(42svh+1rem)] sm:pt-[calc(42svh+1.25rem)] lg:h-full lg:justify-center lg:pb-28 lg:pt-32">
+          <div className="shell relative z-10 flex w-full flex-col pb-6 pt-[calc(42svh+2.75rem)] sm:pt-[calc(42svh+1.25rem)] lg:h-full lg:justify-center lg:pb-28 lg:pt-32">
             <div data-hero-text className="lg:w-[46%] xl:w-[44%]">
               <div data-hero-fade style={{ ["--d" as string]: "0.05s" }} className="flex flex-wrap items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
@@ -169,7 +169,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 <span className="type-eyebrow hidden text-ink/35 sm:block">{t(hero.kicker, lang)}</span>
               </div>
 
-              <h1 className="mt-4 type-display text-ink sm:mt-6">
+              <h1 className="mt-3 type-display text-ink sm:mt-6">
                 {ta(hero.title, lang).map((line, i) => (
                   <span key={i} className="block overflow-hidden pb-[0.04em]">
                     <span
@@ -187,7 +187,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 {t(hero.lead, lang)}
               </p>
 
-              <div data-hero-fade style={{ ["--d" as string]: "0.48s" }} className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+              <div data-hero-fade style={{ ["--d" as string]: "0.48s" }} className="mt-4 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
                 <a href="#contact" className="btn btn-ember w-full sm:w-auto">
                   {t(hero.cta1, lang)}
                   <ArrowUpRight className="h-4 w-4" />
@@ -200,7 +200,7 @@ export default function Hero({ lang }: { lang: Lang }) {
               <div
                 data-hero-fade
                 style={{ ["--d" as string]: "0.56s" }}
-                className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line/90 pt-4 sm:mt-9 lg:w-[104%]"
+                className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line/90 pt-3 sm:mt-9 sm:pt-4 lg:w-[104%]"
               >
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-porcelain-2 lg:hidden">
                   <Image src="/media/doctors/dr-1-alpha.webp" alt={t(hero.portraitName, lang)} fill sizes="40px" className="object-cover object-[50%_18%]" />
