@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MoveHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, MoveHorizontal } from "lucide-react";
 import { cases } from "@/lib/data";
 import { casesSection } from "@/lib/site";
 import { t, type Lang } from "@/lib/types";
@@ -19,6 +19,8 @@ export default function Cases({ lang }: { lang: Lang }) {
   const [index, setIndex] = useState(0);
   const indexRef = useRef(0);
   const [pinned, setPinned] = useState(false);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const dragRef = useRef(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,6 +40,7 @@ export default function Cases({ lang }: { lang: Lang }) {
       end: "bottom bottom",
       scrub: true,
       onUpdate: (self) => {
+        if (dragRef.current) return;
         const p = Math.min(0.9999, self.progress) * N;
         const i = Math.max(0, Math.min(N - 1, Math.floor(p)));
         const local = p - i;
@@ -50,8 +53,11 @@ export default function Cases({ lang }: { lang: Lang }) {
       },
     });
 
+    stRef.current = st;
+
     return () => {
       st.kill();
+      stRef.current = null;
     };
   }, []);
 
@@ -65,6 +71,25 @@ export default function Cases({ lang }: { lang: Lang }) {
       el.style.pointerEvents = on ? "auto" : "none";
     });
   }, [index]);
+
+  const goTo = (i: number) => {
+    const next = Math.max(0, Math.min(N - 1, i));
+    const st = stRef.current;
+    if (!st) {
+      setIndex(next);
+      return;
+    }
+    const span = st.end - st.start;
+    const top = st.start + ((next + 0.45) / N) * span;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
+  const setSplit = (clientX: number, el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const split = Math.max(4, Math.min(96, ((clientX - r.left) / r.width) * 100));
+    if (afterRef.current) afterRef.current.style.clipPath = `inset(0 ${100 - split}% 0 0)`;
+    if (handleRef.current) handleRef.current.style.left = `${split}%`;
+  };
 
   const current = cases[index];
 
@@ -89,7 +114,31 @@ export default function Cases({ lang }: { lang: Lang }) {
 
             <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
               {/* comparison viewer: the after layer opens itself as you scroll */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-navy-950 lg:aspect-[16/11]">
+              <div
+                className="relative aspect-[4/3] w-full cursor-grab touch-pan-y overflow-hidden rounded-sm bg-navy-950 active:cursor-grabbing lg:aspect-[16/11]"
+                onPointerDown={(e) => {
+                  dragRef.current = true;
+                  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                  setSplit(e.clientX, e.currentTarget as HTMLElement);
+                }}
+                onPointerMove={(e) => {
+                  if (dragRef.current) setSplit(e.clientX, e.currentTarget as HTMLElement);
+                }}
+                onPointerUp={() => {
+                  window.setTimeout(() => {
+                    dragRef.current = false;
+                  }, 250);
+                }}
+                onTouchStart={(e) => {
+                  const t = e.touches[0];
+                  (e.currentTarget as HTMLElement).dataset.x = String(t.clientX);
+                }}
+                onTouchEnd={(e) => {
+                  const start = Number((e.currentTarget as HTMLElement).dataset.x || 0);
+                  const end = e.changedTouches[0]?.clientX ?? start;
+                  if (Math.abs(end - start) > 60) goTo(index + (end < start ? 1 : -1));
+                }}
+              >
                 <Image
                   src={current.before}
                   alt={`${t(casesSection.before, lang)} — ${t(current.title, lang)}`}
@@ -107,7 +156,7 @@ export default function Cases({ lang }: { lang: Lang }) {
                     className="object-cover"
                   />
                 </div>
-                <div ref={handleRef} className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-surface/85" style={{ left: "46%" }}>
+                <div ref={handleRef} className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-surface shadow-[0_0_0_1px_rgba(3,38,78,0.25)]" style={{ left: "46%" }}>
                   <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface/95 text-ink shadow-lg">
                     <MoveHorizontal className="h-4 w-4" />
                   </div>
@@ -136,11 +185,49 @@ export default function Cases({ lang }: { lang: Lang }) {
               </div>
             </div>
 
-            {/* progress ticks */}
-            <div className="mt-4 flex items-center gap-1.5 sm:mt-6" aria-hidden>
-              {cases.map((c, i) => (
-                <span key={c.id} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i <= index ? "bg-ember-500" : "bg-navy-900/12"}`} />
-              ))}
+            {/* conventional controls: arrows, jump-to-case ticks, counter */}
+            <div className="mt-4 flex items-center gap-3 sm:mt-6">
+              <button
+                type="button"
+                onClick={() => goTo(index - 1)}
+                disabled={index === 0}
+                aria-label={lang === "ar" ? "الحالة السابقة" : lang === "ru" ? "Предыдущий" : lang === "de" ? "Vorheriger" : "Previous case"}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-ink/50 disabled:opacity-30"
+              >
+                <ChevronRight className="h-4 w-4 rtl:hidden" />
+                <ChevronLeft className="hidden h-4 w-4 rtl:block" />
+              </button>
+
+              <div className="flex flex-1 items-center gap-1" role="tablist">
+                {cases.map((c, i) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === index}
+                    aria-label={t(c.title, lang)}
+                    onClick={() => goTo(i)}
+                    className="group flex flex-1 items-center py-2.5"
+                  >
+                    <span className={`h-[3px] w-full rounded-full transition-colors duration-500 ${i <= index ? "bg-ember-500" : "bg-ink/15 group-hover:bg-ink/30"}`} />
+                  </button>
+                ))}
+              </div>
+
+              <span className="shrink-0 text-[11px] tabular-nums text-ink/45" dir="ltr">
+                {String(index + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => goTo(index + 1)}
+                disabled={index === N - 1}
+                aria-label={lang === "ar" ? "الحالة التالية" : lang === "ru" ? "Следующий" : lang === "de" ? "Nächster" : "Next case"}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-ink/50 disabled:opacity-30"
+              >
+                <ChevronLeft className="h-4 w-4 rtl:hidden" />
+                <ChevronRight className="hidden h-4 w-4 rtl:block" />
+              </button>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] leading-snug text-ink/35 sm:mt-4 sm:text-[11px]">
