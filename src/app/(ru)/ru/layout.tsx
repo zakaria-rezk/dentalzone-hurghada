@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
+import ThemeScript from "@/components/theme-script";
 import { cairo, instrument, jakarta } from "@/lib/fonts";
 import { dentistSchema, homeMeta } from "@/lib/meta";
 import type { Lang } from "@/lib/types";
@@ -10,6 +11,9 @@ export default function RuLayout({ children }: { children: React.ReactNode }) {
   const lang: Lang = "ru";
   return (
     <html lang={lang} dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="min-h-screen bg-porcelain antialiased">
         <script
           type="application/ld+json"
