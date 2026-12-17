@@ -373,13 +373,13 @@ export default function DistrictMap({ lang }: Props) {
             href={site.maps}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-navy-900/15 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-navy-900 shadow-[0_10px_24px_-18px_rgba(3,38,78,0.9)] backdrop-blur"
+            className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-navy-900/15 bg-surface/90 px-3 py-1.5 text-[11px] font-semibold text-ink shadow-[0_10px_24px_-18px_rgba(3,38,78,0.9)] backdrop-blur"
           >
             {t(map.openMaps, lang)}
             <ArrowUpRight className="h-3 w-3" />
           </a>
         </div>
-        <div className="mt-2 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-navy-900/35">
+        <div className="mt-2 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-ink/35">
           <span>{t(map.illustrationNote, lang)}</span>
           <span dir="ltr">Dental Zone · Hurghada</span>
         </div>
@@ -396,23 +396,23 @@ export default function DistrictMap({ lang }: Props) {
                   onClick={() => pick(i)}
                   className={`flex w-full items-start gap-3 rounded-[3px] border p-3.5 text-start transition-all duration-500 ${
                     active
-                      ? "border-ember-500/50 bg-white shadow-[0_18px_40px_-30px_rgba(3,38,78,0.55)]"
-                      : "border-navy-900/10 bg-white/45 hover:border-navy-900/20"
+                      ? "border-ember-500/50 bg-surface shadow-[0_18px_40px_-30px_rgba(3,38,78,0.55)]"
+                      : "border-navy-900/10 bg-surface/45 hover:border-navy-900/20"
                   }`}
                 >
                   <span
                     className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums transition-colors duration-500 ${
-                      active ? "bg-ember-500 text-white" : "bg-navy-900/8 text-navy-900/50"
+                      active ? "bg-ember-500 text-white" : "bg-navy-900/8 text-ink/50"
                     }`}
                     dir="ltr"
                   >
                     {i + 1}
                   </span>
                   <span className="min-w-0">
-                    <span className={`block text-[13px] font-semibold ${active ? "text-navy-900" : "text-navy-900/70"}`}>
+                    <span className={`block text-[13px] font-semibold ${active ? "text-ink" : "text-ink/70"}`}>
                       {t(s.title, lang)}
                     </span>
-                    <span className="mt-0.5 block text-[11.5px] leading-relaxed text-navy-900/50">{t(s.body, lang)}</span>
+                    <span className="mt-0.5 block text-[11.5px] leading-relaxed text-ink/50">{t(s.body, lang)}</span>
                   </span>
                 </button>
               </li>
@@ -421,14 +421,14 @@ export default function DistrictMap({ lang }: Props) {
         </ol>
 
         <div className="rounded-[3px] border border-navy-800/10 bg-sand/60 p-4">
-          <div className="type-eyebrow text-navy-900/40">{t(map.touristTitle, lang)}</div>
-          <p className="mt-2 text-[12px] leading-relaxed text-navy-900/60">{t(map.touristBody, lang)}</p>
+          <div className="type-eyebrow text-ink/40">{t(map.touristTitle, lang)}</div>
+          <p className="mt-2 text-[12px] leading-relaxed text-ink/60">{t(map.touristBody, lang)}</p>
         </div>
 
         <div className="mt-auto grid grid-cols-2 gap-2.5">
           <a
             href={`tel:${site.phone.intl}`}
-            className="inline-flex items-center justify-center gap-2 rounded-[3px] border border-navy-900/12 bg-white/70 px-3 py-3 text-[12px] font-semibold text-navy-900 transition-colors hover:border-navy-900/25"
+            className="inline-flex items-center justify-center gap-2 rounded-[3px] border border-navy-900/12 bg-surface/70 px-3 py-3 text-[12px] font-semibold text-ink transition-colors hover:border-navy-900/25"
           >
             <Phone className="h-3.5 w-3.5 text-ember-500" />
             {t(map.call, lang)}

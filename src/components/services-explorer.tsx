@@ -30,9 +30,9 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
           <div className="lg:col-span-8">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-800/50">{t(servicesSection.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/50">{t(servicesSection.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 max-w-[40rem] type-h2 text-navy-900">
+            <h2 data-reveal className="mt-5 max-w-[40rem] type-h2 text-ink">
               {t(servicesSection.title, lang)}
             </h2>
           </div>
@@ -58,7 +58,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
               className={`rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
                 cat === key
                   ? "border-navy-800 bg-navy-800 text-white"
-                  : "border-navy-800/15 text-navy-800/70 hover:border-navy-800/40 hover:text-navy-900"
+                  : "border-navy-800/15 text-ink/70 hover:border-navy-800/40 hover:text-ink"
               }`}
             >
               {t(servicesSection.categories[key], lang)}
@@ -81,7 +81,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                     >
                       <span
                         className={`tabular w-6 shrink-0 text-[11px] font-semibold transition-colors ${
-                          isActive ? "text-ember-500" : "text-navy-800/25"
+                          isActive ? "text-ember-500" : "text-ink/25"
                         }`}
                       >
                         {String(services.findIndex((x) => x.slug === s.slug) + 1).padStart(2, "0")}
@@ -89,17 +89,17 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                       <span className="min-w-0 flex-1">
                         <span
                           className={`block text-[14.5px] font-semibold leading-snug transition-colors ${
-                            isActive ? "text-ember-600" : "text-navy-900 group-hover:text-ember-600"
+                            isActive ? "text-ember-600" : "text-ink group-hover:text-ember-600"
                           }`}
                         >
                           {t(s.title, lang)}
                         </span>
-                        <span className="mt-0.5 block truncate text-[11.5px] text-navy-800/45">
+                        <span className="mt-0.5 block truncate text-[11.5px] text-ink/45">
                           {t(servicesSection.categories[s.category], lang)}
                         </span>
                       </span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-navy-800/30 transition-transform duration-300 lg:hidden ${
+                        className={`h-4 w-4 shrink-0 text-ink/30 transition-transform duration-300 lg:hidden ${
                           isActive ? "rotate-180" : ""
                         }`}
                       />
@@ -107,7 +107,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                         className={`hidden h-4 w-4 shrink-0 transition-all duration-300 lg:block ${
                           isActive
                             ? "text-ember-500 opacity-100"
-                            : "text-navy-800/30 opacity-0 group-hover:opacity-100"
+                            : "text-ink/30 opacity-0 group-hover:opacity-100"
                         }`}
                       />
                     </button>
@@ -126,14 +126,14 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                         <p className="text-[13px] leading-relaxed text-muted">{t(s.short, lang)}</p>
                         <ul className="mt-3 space-y-1.5">
                           {ta(s.highlights, lang).map((h, k) => (
-                            <li key={k} className="flex items-start gap-2 text-[12.5px] text-navy-800/75">
+                            <li key={k} className="flex items-start gap-2 text-[12.5px] text-ink/75">
                               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ember-500" />
                               {h}
                             </li>
                           ))}
                         </ul>
                         {s.attribution && (
-                          <p className="mt-3 text-[11.5px] font-medium text-navy-800/50">
+                          <p className="mt-3 text-[11.5px] font-medium text-ink/50">
                             {t(s.attribution, lang)}
                           </p>
                         )}
@@ -168,7 +168,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                     className="object-contain object-bottom p-2"
                   />
                   <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-                    <span className="rounded-full border border-navy-900/10 bg-white/85 px-3 py-1 text-[10.5px] font-medium text-navy-900/70 backdrop-blur-sm">
+                    <span className="rounded-full border border-navy-900/10 bg-surface/85 px-3 py-1 text-[10.5px] font-medium text-ink/70 backdrop-blur-sm">
                       {t(servicesSection.categories[current.category], lang)}
                     </span>
                     <span className="rounded-full bg-navy-900/85 px-2.5 py-1 text-[10px] font-medium text-white/90">
@@ -180,7 +180,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                       <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] border-2 border-white shadow-md">
                         <Image src={caseShot} alt={t(current.imageCaption, lang)} fill sizes="120px" className="object-cover" />
                       </div>
-                      <div className="mt-1.5 rounded-[2px] bg-white/85 px-1.5 py-0.5 text-[9.5px] text-navy-900/60 backdrop-blur-sm">
+                      <div className="mt-1.5 rounded-[2px] bg-surface/85 px-1.5 py-0.5 text-[9.5px] text-ink/60 backdrop-blur-sm">
                         {t(current.imageCaption, lang)}
                       </div>
                     </div>
@@ -189,14 +189,14 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
 
                 <div className="mt-6 flex items-start justify-between gap-6">
                   <div>
-                    <h3 className="type-h3 text-navy-900">{t(current.title, lang)}</h3>
+                    <h3 className="type-h3 text-ink">{t(current.title, lang)}</h3>
                     {current.attribution && (
                       <p className="mt-2 text-[11.5px] font-medium text-ember-600">
                         {t(current.attribution, lang)}
                       </p>
                     )}
                   </div>
-                  <span className="tabular text-[11px] font-semibold text-navy-800/25">
+                  <span className="tabular text-[11px] font-semibold text-ink/25">
                     {String(services.findIndex((x) => x.slug === current.slug) + 1).padStart(2, "0")}/10
                   </span>
                 </div>
@@ -204,17 +204,17 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                 <p className="mt-4 max-w-[36rem] text-[13.5px] leading-relaxed text-muted">
                   {t(current.short, lang)}
                 </p>
-                <p className="mt-3 max-w-[36rem] text-[13px] leading-relaxed text-navy-800/55">
+                <p className="mt-3 max-w-[36rem] text-[13px] leading-relaxed text-ink/55">
                   {t(current.detail, lang)}
                 </p>
 
-                <div className="mt-5 rounded-[2px] border border-navy-800/10 bg-white/60 p-4">
-                  <div className="type-eyebrow text-navy-800/40">
+                <div className="mt-5 rounded-[2px] border border-navy-800/10 bg-surface/60 p-4">
+                  <div className="type-eyebrow text-ink/40">
                     {t(servicesSection.highlightsLabel, lang)}
                   </div>
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {ta(current.highlights, lang).map((h, k) => (
-                      <li key={k} className="flex items-start gap-2 text-[12.5px] leading-snug text-navy-800/75">
+                      <li key={k} className="flex items-start gap-2 text-[12.5px] leading-snug text-ink/75">
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ember-500" />
                         {h}
                       </li>

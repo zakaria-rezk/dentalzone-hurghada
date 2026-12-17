@@ -26,7 +26,7 @@ export function Pillars({ lang }: { lang: Lang }) {
                 className="group relative border-line/70 py-7 sm:border-e lg:border-e last:lg:border-e-0 sm:[&:nth-child(2n)]:border-e-0 lg:[&:nth-child(2n)]:border-e lg:[&:last-child]:border-e-0"
               >
                 <div className="flex items-start gap-3 px-0 sm:px-6">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-navy-800/12 bg-white text-navy-800 transition-colors duration-500 group-hover:border-ember-500/40 group-hover:text-ember-500">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-navy-800/12 bg-surface text-ink transition-colors duration-500 group-hover:border-ember-500/40 group-hover:text-ember-500">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
@@ -34,7 +34,7 @@ export function Pillars({ lang }: { lang: Lang }) {
                       <span className="tabular text-[10px] font-semibold text-ember-500/80">
                         0{i + 1}
                       </span>
-                      <h3 className="text-[13.5px] font-semibold leading-snug text-navy-800">
+                      <h3 className="text-[13.5px] font-semibold leading-snug text-ink">
                         {t(p.title, lang)}
                       </h3>
                     </div>
@@ -89,7 +89,7 @@ export function About({ lang }: { lang: Lang }) {
             </div>
             <div className="mt-10 flex items-center gap-3 sm:mt-14">
               <span className="h-px w-10 bg-ember-500" />
-              <span className="type-eyebrow text-navy-800/45">
+              <span className="type-eyebrow text-ink/45">
                 {t(site.city, lang)}
               </span>
             </div>
@@ -99,9 +99,9 @@ export function About({ lang }: { lang: Lang }) {
         <div className="order-1 lg:order-2 lg:col-span-7">
           <div data-reveal className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-            <span className="type-eyebrow text-navy-800/50">{t(about.eyebrow, lang)}</span>
+            <span className="type-eyebrow text-ink/50">{t(about.eyebrow, lang)}</span>
           </div>
-          <h2 data-reveal className="mt-5 max-w-[42rem] type-h2 text-navy-900">
+          <h2 data-reveal className="mt-5 max-w-[42rem] type-h2 text-ink">
             {t(about.title, lang)}
           </h2>
           <p data-reveal className="mt-5 max-w-[40rem] type-lead">
@@ -116,16 +116,16 @@ export function About({ lang }: { lang: Lang }) {
                 data-delay={i * 0.05}
                 className="group grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 py-6 sm:grid-cols-[auto_1fr_auto]"
               >
-                <span className="tabular pt-1 text-[11px] font-semibold text-navy-800/30 transition-colors group-hover:text-ember-500">
+                <span className="tabular pt-1 text-[11px] font-semibold text-ink/30 transition-colors group-hover:text-ember-500">
                   0{i + 1}
                 </span>
                 <div>
-                  <h3 className="text-[1.05rem] font-semibold text-navy-900">
+                  <h3 className="text-[1.05rem] font-semibold text-ink">
                     {t(item.title, lang)}
                   </h3>
                   <p className="mt-1.5 max-w-[36rem] type-body">{t(item.body, lang)}</p>
                 </div>
-                <span className="col-span-2 w-fit rounded-full border border-navy-800/12 px-2.5 py-1 text-[10px] font-medium text-navy-800/50 sm:col-span-1 sm:self-start">
+                <span className="col-span-2 w-fit rounded-full border border-navy-800/12 px-2.5 py-1 text-[10px] font-medium text-ink/50 sm:col-span-1 sm:self-start">
                   {t(about.badge, lang)}
                 </span>
               </div>
@@ -150,12 +150,12 @@ export function Philosophy({ lang }: { lang: Lang }) {
       <div className="shell relative">
         <div className="flex items-center gap-3">
           <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-          <span className="type-eyebrow text-navy-900/45">{t(philosophy.eyebrow, lang)}</span>
+          <span className="type-eyebrow text-ink/45">{t(philosophy.eyebrow, lang)}</span>
         </div>
 
         <blockquote
           data-words
-          className="mt-8 max-w-[58rem] text-[clamp(1.3rem,2.7vw,2.2rem)] font-semibold leading-[1.5] tracking-tight text-navy-900"
+          className="mt-8 max-w-[58rem] text-[clamp(1.3rem,2.7vw,2.2rem)] font-semibold leading-[1.5] tracking-tight text-ink"
         >
           <span className="text-ember-500">«</span>
           {words.map((w, i) => (
@@ -169,8 +169,8 @@ export function Philosophy({ lang }: { lang: Lang }) {
 
         <div className="mt-10 flex flex-col gap-8 border-t border-line pt-7 sm:flex-row sm:items-end sm:justify-between">
           <div data-reveal>
-            <div className="text-[15px] font-semibold text-navy-900">{t(philosophy.name, lang)}</div>
-            <div className="mt-1 max-w-sm text-[12.5px] text-navy-900/50">{t(philosophy.role, lang)}</div>
+            <div className="text-[15px] font-semibold text-ink">{t(philosophy.name, lang)}</div>
+            <div className="mt-1 max-w-sm text-[12.5px] text-ink/50">{t(philosophy.role, lang)}</div>
           </div>
           <div data-reveal className="flex flex-wrap gap-3">
             <a href="#contact" className="btn btn-ember">
@@ -199,9 +199,9 @@ export function SocialBand({ lang }: { lang: Lang }) {
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-            <span className="type-eyebrow text-navy-800/50">{t(socialBand.eyebrow, lang)}</span>
+            <span className="type-eyebrow text-ink/50">{t(socialBand.eyebrow, lang)}</span>
           </div>
-          <h2 className="mt-3 text-[1.15rem] font-semibold text-navy-900">
+          <h2 className="mt-3 text-[1.15rem] font-semibold text-ink">
             {t(socialBand.title, lang)}
           </h2>
           <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted">
@@ -218,14 +218,14 @@ export function SocialBand({ lang }: { lang: Lang }) {
                 rel="noopener noreferrer"
                 data-reveal
                 data-delay={i * 0.06}
-                className="group flex flex-col justify-between gap-6 bg-porcelain p-5 transition-colors hover:bg-white"
+                className="group flex flex-col justify-between gap-6 bg-porcelain p-5 transition-colors hover:bg-surface"
               >
                 <div className="flex items-start justify-between">
-                  <span className="text-[13px] font-semibold text-navy-900">{s.name}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-navy-800/30 transition-colors group-hover:text-ember-500" />
+                  <span className="text-[13px] font-semibold text-ink">{s.name}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-ink/30 transition-colors group-hover:text-ember-500" />
                 </div>
                 <div>
-                  <div className="truncate text-[11.5px] text-navy-800/60" dir="ltr">
+                  <div className="truncate text-[11.5px] text-ink/60" dir="ltr">
                     {s.handle}
                   </div>
                   <div className="mt-1 text-[11px] text-muted/80">{t(s.note, lang)}</div>

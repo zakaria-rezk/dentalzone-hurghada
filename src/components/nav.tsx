@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { nav, site, ui } from "@/lib/site";
 import { LANGS, langLabel, langShort, t, type Lang } from "@/lib/types";
+import ThemeToggle from "./theme-toggle";
 
 type SwitcherItem = { lang: Lang; href: string };
 
@@ -51,39 +52,26 @@ export default function Nav({
 
   const alt = switcher.find((s) => s.lang === lang);
 
-  /**
-   * Sections on this page are scroll-pinned, so a native hash jump lands short or long once the pin
-   * spacers engage. Resolve the real position, then correct once the layout has settled.
-   */
-  const jump = (e: React.MouseEvent, href: string) => {
-    const [path, hash] = href.split("#");
-    if (!hash) return;
-    if (path && path !== window.location.pathname) return;
-    const target = document.getElementById(hash);
-    if (!target) return;
-    e.preventDefault();
-    setOpen(false);
-    const header = 84;
-    const docTop = (el: HTMLElement) => {
-      let y = 0;
-      let node: HTMLElement | null = el;
-      while (node) {
-        y += node.offsetTop;
-        node = node.offsetParent as HTMLElement | null;
-      }
-      return y;
-    };
+  /* Lazy media keeps growing the page after a hash jump, so correct the landing once it settles. */
+  useEffect(() => {
     const settle = () => {
-      const started = Date.now();
-      const chase = () => {
-        const delta = docTop(target) - header - window.scrollY;
-        if (Math.abs(delta) > 3) window.scrollBy({ top: delta, behavior: "auto" });
-        if (Date.now() - started < 2600) window.setTimeout(chase, 80);
+      const id = window.location.hash.replace("#", "");
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const fix = () => {
+        const delta = target.getBoundingClientRect().top - 88;
+        if (Math.abs(delta) > 6) window.scrollBy({ top: delta, behavior: "auto" });
       };
-      chase();
+      window.setTimeout(fix, 450);
+      window.setTimeout(fix, 1100);
+      window.setTimeout(fix, 1900);
     };
-    window.setTimeout(settle, 100);
-  };
+    settle();
+    window.addEventListener("hashchange", settle);
+    return () => window.removeEventListener("hashchange", settle);
+  }, []);
+
 
   return (
     <>
@@ -107,7 +95,7 @@ export default function Nav({
               />
             </span>
             <span className="flex min-w-0 flex-col leading-none">
-              <span className="text-[14px] font-extrabold tracking-[0.14em] text-navy-900 sm:text-[16px]">
+              <span className="text-[14px] font-extrabold tracking-[0.14em] text-ink sm:text-[16px]">
                 DENTAL ZONE
               </span>
               <span className="mt-1 truncate text-[9.5px] font-medium tracking-[0.04em] text-ember-600 sm:text-[10.5px]">
@@ -121,8 +109,7 @@ export default function Nav({
               <a
                 key={item.id}
                 href={`${base}${item.href}`}
-                onClick={(e) => jump(e, `${base}${item.href}`)}
-                className={`link-underline text-[12.5px] font-medium text-navy-900/70 transition-colors hover:text-navy-900 ${
+                className={`link-underline text-[12.5px] font-medium text-ink/70 transition-colors hover:text-ink ${
                   item.wide ? "hidden xl:inline-block" : ""
                 }`}
               >
@@ -132,9 +119,10 @@ export default function Nav({
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <ThemeToggle label={t(ui.theme, lang)} />
             <a
               href={`tel:${site.phone.intl}`}
-              className="hidden items-center gap-1.5 text-[12px] font-semibold text-navy-900/70 transition-colors hover:text-navy-900 lg:flex"
+              className="hidden items-center gap-1.5 text-[12px] font-semibold text-ink/70 transition-colors hover:text-ink lg:flex"
               dir="ltr"
             >
               <Phone className="h-3.5 w-3.5 text-ember-500" />
@@ -147,7 +135,7 @@ export default function Nav({
                 onClick={() => setLangOpen((v) => !v)}
                 aria-expanded={langOpen}
                 aria-label="Language"
-                className="flex items-center gap-1 rounded-full border border-navy-900/15 px-2.5 py-1.5 text-[11px] font-semibold text-navy-900/80 transition-colors hover:border-navy-900/35"
+                className="flex items-center gap-1 rounded-full border border-navy-900/15 px-2.5 py-1.5 text-[11px] font-semibold text-ink/80 transition-colors hover:border-navy-900/35"
               >
                 {langShort[lang]}
                 <ChevronDown className={`h-3 w-3 transition-transform ${langOpen ? "rotate-180" : ""}`} />
@@ -161,18 +149,18 @@ export default function Nav({
                     onClick={() => setLangOpen(false)}
                     className="fixed inset-0 z-10 cursor-default"
                   />
-                  <div className="absolute end-0 top-[calc(100%+8px)] z-20 w-40 overflow-hidden rounded-[3px] border border-line bg-white shadow-xl">
+                  <div className="absolute end-0 top-[calc(100%+8px)] z-20 w-40 overflow-hidden rounded-[3px] border border-line bg-surface shadow-xl">
                     {switcher.map((s) => (
                       <Link
                         key={s.lang}
                         href={s.href}
                         onClick={() => setLangOpen(false)}
                         className={`flex items-center justify-between px-3 py-2 text-[12px] transition-colors hover:bg-porcelain-2 ${
-                          s.lang === lang ? "font-semibold text-ember-600" : "text-navy-900/75"
+                          s.lang === lang ? "font-semibold text-ember-600" : "text-ink/75"
                         }`}
                       >
                         {langLabel[s.lang]}
-                        <span className="text-[10px] text-navy-900/30">{langShort[s.lang]}</span>
+                        <span className="text-[10px] text-ink/30">{langShort[s.lang]}</span>
                       </Link>
                     ))}
                   </div>
@@ -189,7 +177,7 @@ export default function Nav({
               type="button"
               onClick={() => setOpen(true)}
               aria-label={t(ui.menu, lang)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 xl:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-navy-900/15 text-ink xl:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -207,12 +195,12 @@ export default function Nav({
       >
         <div className="shell flex h-full flex-col py-5">
           <div className="flex items-center justify-between">
-            <span className="text-[14px] font-extrabold tracking-[0.14em] text-navy-900">DENTAL ZONE</span>
+            <span className="text-[14px] font-extrabold tracking-[0.14em] text-ink">DENTAL ZONE</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t(ui.close, lang)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/15 text-navy-900"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/15 text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -223,7 +211,6 @@ export default function Nav({
               <a
                 key={item.id}
                 href={`${base}${item.href}`}
-                onClick={(e) => jump(e, `${base}${item.href}`)}
                 className="flex items-baseline justify-between border-b border-line/70 py-3.5"
                 style={{
                   opacity: open ? 1 : 0,
@@ -231,7 +218,7 @@ export default function Nav({
                   transition: `opacity .45s ease ${i * 35}ms, transform .45s ease ${i * 35}ms`,
                 }}
               >
-                <span className="text-[22px] font-semibold text-navy-900">{t(item.label, lang)}</span>
+                <span className="text-[22px] font-semibold text-ink">{t(item.label, lang)}</span>
                 <span className="tabular text-[11px] text-ember-500">0{i + 1}</span>
               </a>
             ))}
@@ -246,7 +233,7 @@ export default function Nav({
                   className={`flex-1 rounded-full border py-2 text-center text-[11px] font-semibold ${
                     s.lang === lang
                       ? "border-ember-500 bg-ember-500/10 text-ember-600"
-                      : "border-navy-900/15 text-navy-900/70"
+                      : "border-navy-900/15 text-ink/70"
                   }`}
                 >
                   {langShort[s.lang]}

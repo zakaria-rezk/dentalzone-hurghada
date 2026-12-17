@@ -49,18 +49,18 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   };
 
   const field =
-    "w-full rounded-[2px] border border-navy-800/15 bg-white px-3.5 py-2.5 text-[13px] text-navy-900 outline-none transition-colors placeholder:text-navy-800/30 focus:border-ember-500";
+    "w-full rounded-[2px] border border-navy-800/15 bg-surface px-3.5 py-2.5 text-[13px] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ember-500";
 
   return (
-    <div className="rounded-[2px] border border-navy-800/10 bg-white/70 p-5 sm:p-7">
-      <h3 className="text-[1.05rem] font-semibold text-navy-900">{t(form.title, lang)}</h3>
+    <div className="rounded-[2px] border border-navy-800/10 bg-surface/70 p-5 sm:p-7">
+      <h3 className="text-[1.05rem] font-semibold text-ink">{t(form.title, lang)}</h3>
       <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{t(form.intro, lang)}</p>
 
       {!result ? (
         <form onSubmit={onSubmit} noValidate className="mt-5 space-y-3.5">
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
-              <label htmlFor="cf-name" className="mb-1 block text-[11.5px] font-medium text-navy-800/70">
+              <label htmlFor="cf-name" className="mb-1 block text-[11.5px] font-medium text-ink/70">
                 {t(form.name, lang)} <span className="text-ember-500">*</span>
               </label>
               <input
@@ -80,7 +80,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
               )}
             </div>
             <div>
-              <label htmlFor="cf-phone" className="mb-1 block text-[11.5px] font-medium text-navy-800/70">
+              <label htmlFor="cf-phone" className="mb-1 block text-[11.5px] font-medium text-ink/70">
                 {t(form.phone, lang)} <span className="text-ember-500">*</span>
               </label>
               <input
@@ -104,7 +104,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           </div>
 
           <div>
-            <label htmlFor="cf-service" className="mb-1 block text-[11.5px] font-medium text-navy-800/70">
+            <label htmlFor="cf-service" className="mb-1 block text-[11.5px] font-medium text-ink/70">
               {t(form.service, lang)}
             </label>
             <select id="cf-service" value={values.service} onChange={set("service")} className={field}>
@@ -118,14 +118,14 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           </div>
 
           <div>
-            <label htmlFor="cf-date" className="mb-1 block text-[11.5px] font-medium text-navy-800/70">
+            <label htmlFor="cf-date" className="mb-1 block text-[11.5px] font-medium text-ink/70">
               {t(form.date, lang)}
             </label>
             <input id="cf-date" type="date" value={values.date} onChange={set("date")} className={field} />
           </div>
 
           <div>
-            <label htmlFor="cf-message" className="mb-1 block text-[11.5px] font-medium text-navy-800/70">
+            <label htmlFor="cf-message" className="mb-1 block text-[11.5px] font-medium text-ink/70">
               {t(form.message, lang)}
             </label>
             <textarea
@@ -145,11 +145,11 @@ export default function ContactForm({ lang }: { lang: Lang }) {
             <MessageCircle className="h-4 w-4" />
             {t(form.submit, lang)}
           </button>
-          <p className="text-center text-[10.5px] leading-relaxed text-navy-800/40">{t(form.note, lang)}</p>
+          <p className="text-center text-[10.5px] leading-relaxed text-ink/40">{t(form.note, lang)}</p>
         </form>
       ) : (
         <div className="mt-5">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-navy-900">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-ink">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ember-500/15 text-ember-600">
               <Check className="h-3.5 w-3.5" />
             </span>
@@ -159,7 +159,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
 
           <pre
             dir="auto"
-            className="mt-4 max-h-52 overflow-auto whitespace-pre-wrap rounded-[2px] border border-navy-800/10 bg-porcelain p-3 text-[12px] leading-relaxed text-navy-800/80"
+            className="mt-4 max-h-52 overflow-auto whitespace-pre-wrap rounded-[2px] border border-navy-800/10 bg-porcelain p-3 text-[12px] leading-relaxed text-ink/80"
           >
             {result.text}
           </pre>
@@ -199,7 +199,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
               {t(form.edit, lang)}
             </button>
           </div>
-          <p className="mt-3 text-[10.5px] leading-relaxed text-navy-800/40">{t(form.privacy, lang)}</p>
+          <p className="mt-3 text-[10.5px] leading-relaxed text-ink/40">{t(form.privacy, lang)}</p>
         </div>
       )}
     </div>

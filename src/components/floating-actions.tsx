@@ -25,7 +25,7 @@ export default function FloatingActions({ lang }: { lang: Lang }) {
       <a
         href={`tel:${site.phone.intl}`}
         aria-label={t(ui.call, lang)}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-navy-800/15 bg-white text-navy-900 shadow-lg"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-navy-800/15 bg-surface text-ink shadow-lg"
       >
         <Phone className="h-4 w-4" />
       </a>

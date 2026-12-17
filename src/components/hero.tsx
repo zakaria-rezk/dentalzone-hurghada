@@ -27,15 +27,21 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
   }
 }
 
+let glProbe: boolean | null = null;
+
 function webglAvailable() {
+  if (glProbe !== null) return glProbe;
   try {
     const probe = document.createElement("canvas");
-    return Boolean(
+    const ctx =
       probe.getContext("webgl2") ||
-        probe.getContext("webgl") ||
-        probe.getContext("experimental-webgl"),
-    );
+      probe.getContext("webgl") ||
+      (probe.getContext("experimental-webgl") as WebGLRenderingContext | null);
+    glProbe = Boolean(ctx);
+    (ctx as WebGLRenderingContext | null)?.getExtension("WEBGL_lose_context")?.loseContext();
+    return glProbe;
   } catch {
+    glProbe = false;
     return false;
   }
 }
@@ -152,18 +158,18 @@ export default function Hero({ lang }: { lang: Lang }) {
             <div data-hero-text className="lg:w-[46%] xl:w-[44%]">
               <div data-hero-fade style={{ ["--d" as string]: "0.05s" }} className="flex flex-wrap items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-                <span className="type-eyebrow text-navy-900/45">{t(hero.eyebrow, lang)}</span>
+                <span className="type-eyebrow text-ink/45">{t(hero.eyebrow, lang)}</span>
                 <span className="hidden h-px w-8 bg-navy-900/15 sm:block" />
-                <span className="type-eyebrow hidden text-navy-900/35 sm:block">{t(hero.kicker, lang)}</span>
+                <span className="type-eyebrow hidden text-ink/35 sm:block">{t(hero.kicker, lang)}</span>
               </div>
 
-              <h1 className="mt-4 type-display text-navy-900 sm:mt-6">
+              <h1 className="mt-4 type-display text-ink sm:mt-6">
                 {ta(hero.title, lang).map((line, i) => (
                   <span key={i} className="block overflow-hidden pb-[0.04em]">
                     <span
                       data-hero-line
                       style={{ ["--d" as string]: `${0.1 + i * 0.09}s` }}
-                      className={`block ${i === 2 ? "text-ember-500" : "text-navy-900"}`}
+                      className={`block ${i === 2 ? "text-ember-500" : "text-ink"}`}
                     >
                       {line}
                     </span>
@@ -171,7 +177,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 ))}
               </h1>
 
-              <p data-hero-fade style={{ ["--d" as string]: "0.4s" }} className="mt-4 max-w-[30rem] type-lead text-navy-900/70 sm:mt-5">
+              <p data-hero-fade style={{ ["--d" as string]: "0.4s" }} className="mt-4 max-w-[30rem] type-lead text-ink/70 sm:mt-5">
                 {t(hero.lead, lang)}
               </p>
 
@@ -194,30 +200,30 @@ export default function Hero({ lang }: { lang: Lang }) {
                   <Image src="/media/doctors/dr-1.webp" alt={t(hero.portraitName, lang)} fill sizes="40px" className="object-cover object-[50%_18%]" />
                 </div>
                 <div>
-                  <div className="text-[13.5px] font-semibold text-navy-900">{t(hero.portraitName, lang)}</div>
-                  <div className="mt-0.5 text-[11px] text-navy-900/50">{t(hero.portraitRole, lang)}</div>
+                  <div className="text-[13.5px] font-semibold text-ink">{t(hero.portraitName, lang)}</div>
+                  <div className="mt-0.5 text-[11px] text-ink/50">{t(hero.portraitRole, lang)}</div>
                 </div>
                 <span className="hidden h-8 w-px bg-line sm:block" />
                 <a
                   href={`tel:${site.phone.intl}`}
                   dir="ltr"
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold text-navy-900/75 transition-colors hover:text-ember-600"
+                  className="inline-flex items-center gap-2 text-[12px] font-semibold text-ink/75 transition-colors hover:text-ember-600"
                 >
                   <Phone className="h-3.5 w-3.5 text-ember-500" />
                   {site.phone.display}
                 </a>
                 <span className="hidden h-8 w-px bg-line sm:block" />
-                <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-navy-900/35">
+                <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink/35">
                   {DISCIPLINES[lang]}
                 </span>
               </div>
 
-              <p className="mt-4 text-[11px] leading-relaxed text-navy-900/40 lg:hidden">{t(site.address, lang)}</p>
+              <p className="mt-4 text-[11px] leading-relaxed text-ink/40 lg:hidden">{t(site.address, lang)}</p>
             </div>
           </div>
 
           <div data-hero-strip className="absolute inset-x-0 bottom-0 z-10 hidden border-t border-line/80 bg-porcelain/85 backdrop-blur-sm lg:block">
-            <div className="shell flex items-center justify-between py-3 text-[11px] text-navy-900/45">
+            <div className="shell flex items-center justify-between py-3 text-[11px] text-ink/45">
               <span className="truncate">{t(site.address, lang)}</span>
               <span className="shrink-0 ps-6">
                 {lang === "ar" ? "الغردقة، البحر الأحمر، مصر" : lang === "ru" ? "Хургада, Красное море, Египет" : lang === "de" ? "Hurghada, Rotes Meer, Ägypten" : "Hurghada, Red Sea, Egypt"}

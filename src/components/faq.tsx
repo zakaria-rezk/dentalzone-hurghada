@@ -15,13 +15,13 @@ export default function Faq({ lang }: { lang: Lang }) {
         <div className="lg:col-span-4">
           <div data-reveal className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-            <span className="type-eyebrow text-navy-800/50">{t(faqSection.eyebrow, lang)}</span>
+            <span className="type-eyebrow text-ink/50">{t(faqSection.eyebrow, lang)}</span>
           </div>
-          <h2 data-reveal className="mt-5 type-h2 text-navy-900">{t(faqSection.title, lang)}</h2>
+          <h2 data-reveal className="mt-5 type-h2 text-ink">{t(faqSection.title, lang)}</h2>
           <p data-reveal className="mt-4 type-body">{t(faqSection.intro, lang)}</p>
 
-          <div data-reveal className="mt-8 rounded-[2px] border border-navy-800/10 bg-white/60 p-5">
-            <div className="text-[13px] font-semibold text-navy-900">{t(faqSection.ctaTitle, lang)}</div>
+          <div data-reveal className="mt-8 rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+            <div className="text-[13px] font-semibold text-ink">{t(faqSection.ctaTitle, lang)}</div>
             <p className="mt-2 text-[12px] leading-relaxed text-muted">{t(faqSection.ctaBody, lang)}</p>
             <a
               href={`https://wa.me/${site.whatsapp}`}
@@ -51,12 +51,12 @@ export default function Faq({ lang }: { lang: Lang }) {
                       <span className="tabular mt-0.5 text-[11px] font-semibold text-ember-500/70">
                         0{i + 1}
                       </span>
-                      <span className="text-[14.5px] font-semibold leading-snug text-navy-900 group-hover:text-ember-600">
+                      <span className="text-[14.5px] font-semibold leading-snug text-ink group-hover:text-ember-600">
                         {t(item.q, lang)}
                       </span>
                     </span>
                     <Plus
-                      className={`mt-0.5 h-4 w-4 shrink-0 text-navy-800/40 transition-transform duration-300 ${
+                      className={`mt-0.5 h-4 w-4 shrink-0 text-ink/40 transition-transform duration-300 ${
                         isOpen ? "rotate-45 text-ember-500" : ""
                       }`}
                     />

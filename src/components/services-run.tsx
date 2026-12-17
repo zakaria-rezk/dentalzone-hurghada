@@ -75,13 +75,13 @@ export default function ServicesRun({ lang, base }: Props) {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-            <span className="type-eyebrow text-navy-900/45">{t(servicesSection.eyebrow, lang)}</span>
+            <span className="type-eyebrow text-ink/45">{t(servicesSection.eyebrow, lang)}</span>
           </div>
-          <h2 className="mt-2 type-h2 text-navy-900">{t(servicesSection.title, lang)}</h2>
+          <h2 className="mt-2 type-h2 text-ink">{t(servicesSection.title, lang)}</h2>
         </div>
         <div className="flex shrink-0 items-baseline gap-1.5 text-[12px] tabular-nums" dir="ltr">
-          <span className="text-navy-900">{String(active + 1).padStart(2, "0")}</span>
-          <span className="text-navy-900/35">/ {String(services.length).padStart(2, "0")}</span>
+          <span className="text-ink">{String(active + 1).padStart(2, "0")}</span>
+          <span className="text-ink/35">/ {String(services.length).padStart(2, "0")}</span>
         </div>
       </div>
 
@@ -116,8 +116,8 @@ export default function ServicesRun({ lang, base }: Props) {
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-4" dir={lang === "ar" ? "rtl" : "ltr"}>
-                <h3 className="type-h3 text-navy-900">{t(s.title, lang)}</h3>
-                <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-navy-900/55">{t(s.short, lang)}</p>
+                <h3 className="type-h3 text-ink">{t(s.title, lang)}</h3>
+                <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-ink/55">{t(s.short, lang)}</p>
                 <div className="mt-auto flex items-center justify-between border-t border-navy-900/10 pt-3 text-[11px]">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-ember-600">
                     {DETAILS[lang]}
@@ -150,7 +150,7 @@ export default function ServicesRun({ lang, base }: Props) {
             </button>
           ))}
         </div>
-        <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-navy-900/35">
+        <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-ink/35">
           {HINT[lang]}
         </span>
       </div>

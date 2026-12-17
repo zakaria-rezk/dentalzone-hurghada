@@ -32,9 +32,9 @@ export default function Gallery({ lang }: { lang: Lang }) {
           <div className="lg:col-span-8">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-800/50">{t(gallerySection.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/50">{t(gallerySection.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 type-h2 text-navy-900">{t(gallerySection.title, lang)}</h2>
+            <h2 data-reveal className="mt-5 type-h2 text-ink">{t(gallerySection.title, lang)}</h2>
           </div>
           <div className="lg:col-span-4">
             <p data-reveal className="type-body">{t(gallerySection.intro, lang)}</p>
@@ -65,7 +65,7 @@ export default function Gallery({ lang }: { lang: Lang }) {
                 className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
               />
               <span className="absolute inset-0 bg-navy-950/0 transition-colors duration-500 group-hover:bg-navy-950/20" />
-              <span className="absolute bottom-2 end-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/85 text-navy-900 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="absolute bottom-2 end-2 flex h-7 w-7 items-center justify-center rounded-full bg-surface/85 text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <Maximize2 className="h-3 w-3" />
               </span>
             </button>

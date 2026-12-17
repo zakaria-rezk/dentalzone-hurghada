@@ -40,7 +40,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
           <div className="shell relative">
             <Link
               href={`${base}#services`}
-              className="inline-flex items-center gap-2 text-[11.5px] font-medium text-navy-900/50 transition-colors hover:text-navy-900"
+              className="inline-flex items-center gap-2 text-[11.5px] font-medium text-ink/50 transition-colors hover:text-ink"
             >
               <Back className="h-3.5 w-3.5" />
               {t(servicesSection.pageBack, lang)}
@@ -48,13 +48,13 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
 
             <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <span className="flex items-center gap-2 type-eyebrow text-navy-900/45"><span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
+                <span className="flex items-center gap-2 type-eyebrow text-ink/45"><span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
                   {t(servicesSection.categories[service.category], lang)}
                 </span>
-                <h1 className="mt-4 type-display !text-[clamp(2rem,4.2vw,3.6rem)] text-navy-900">
+                <h1 className="mt-4 type-display !text-[clamp(2rem,4.2vw,3.6rem)] text-ink">
                   {t(service.title, lang)}
                 </h1>
-                <p className="mt-5 max-w-[36rem] type-lead text-navy-900/60">{t(service.short, lang)}</p>
+                <p className="mt-5 max-w-[36rem] type-lead text-ink/60">{t(service.short, lang)}</p>
                 {service.attribution && (
                   <p className="mt-4 text-[12px] font-medium text-ember-600">{t(service.attribution, lang)}</p>
                 )}
@@ -86,14 +86,14 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
         <section className="bg-porcelain py-16 lg:py-24">
           <div className="shell grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="type-h3 text-navy-900">{t(servicesSection.aboutLabel, lang)}</h2>
+              <h2 className="type-h3 text-ink">{t(servicesSection.aboutLabel, lang)}</h2>
               <p className="mt-4 type-body">{t(service.detail, lang)}</p>
 
-              <div className="mt-8 rounded-[2px] border border-navy-800/10 bg-white/60 p-5">
-                <div className="type-eyebrow text-navy-800/40">{t(servicesSection.highlightsLabel, lang)}</div>
+              <div className="mt-8 rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+                <div className="type-eyebrow text-ink/40">{t(servicesSection.highlightsLabel, lang)}</div>
                 <ul className="mt-3 space-y-2">
                   {ta(service.highlights, lang).map((h, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-[13px] text-navy-800/75">
+                    <li key={i} className="flex items-start gap-2.5 text-[13px] text-ink/75">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ember-500" />
                       {h}
                     </li>
@@ -103,9 +103,9 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="rounded-[2px] border border-navy-800/10 bg-white/60 p-5">
-                <div className="type-eyebrow text-navy-800/40">{t(servicesSection.pageDoctor, lang)}</div>
-                <div className="mt-2 text-[13.5px] font-semibold text-navy-900">
+              <div className="rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+                <div className="type-eyebrow text-ink/40">{t(servicesSection.pageDoctor, lang)}</div>
+                <div className="mt-2 text-[13.5px] font-semibold text-ink">
                   {service.attribution ? t(service.attribution, lang) : t(servicesSection.pageDoctor, lang)}
                 </div>
                 <div className="mt-4 flex flex-col gap-2">
@@ -121,15 +121,15 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
 
               {related.length > 0 && (
                 <div className="mt-6">
-                  <div className="type-eyebrow text-navy-800/40">{t(servicesSection.pageCases, lang)}</div>
+                  <div className="type-eyebrow text-ink/40">{t(servicesSection.pageCases, lang)}</div>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     {related.slice(0, 2).map((c) => (
                       <Link key={c.id} href={`${base}#cases`} className="group block">
                         <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-navy-900/5">
                           <Image src={c.after} alt={t(c.title, lang)} fill sizes="240px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         </div>
-                        <div className="mt-2 text-[11.5px] font-medium text-navy-800/70">{t(c.title, lang)}</div>
-                        <div className="text-[10.5px] text-navy-800/40">{t(casesSection.before, lang)} / {t(casesSection.after, lang)}</div>
+                        <div className="mt-2 text-[11.5px] font-medium text-ink/70">{t(c.title, lang)}</div>
+                        <div className="text-[10.5px] text-ink/40">{t(casesSection.before, lang)} / {t(casesSection.after, lang)}</div>
                       </Link>
                     ))}
                   </div>
@@ -137,13 +137,13 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
               )}
 
               <div className="mt-6">
-                <div className="type-eyebrow text-navy-800/40">{t(ui.seeService, lang)}</div>
+                <div className="type-eyebrow text-ink/40">{t(ui.seeService, lang)}</div>
                 <ul className="mt-3 space-y-2">
                   {others.map((s) => (
                     <li key={s.slug}>
                       <Link
                         href={`${base}/services/${s.slug}`}
-                        className="flex items-center justify-between border-b border-navy-800/10 pb-2 text-[12.5px] text-navy-800/70 hover:text-ember-600"
+                        className="flex items-center justify-between border-b border-navy-800/10 pb-2 text-[12.5px] text-ink/70 hover:text-ember-600"
                       >
                         {t(s.title, lang)}
                         <ArrowUpRight className="h-3.5 w-3.5" />

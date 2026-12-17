@@ -25,9 +25,9 @@ export default function Videos({ lang }: { lang: Lang }) {
           <div className="lg:col-span-8">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-800/50">{t(videosSection.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/50">{t(videosSection.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 max-w-[38rem] type-h2 text-navy-900">
+            <h2 data-reveal className="mt-5 max-w-[38rem] type-h2 text-ink">
               {t(videosSection.title, lang)}
             </h2>
           </div>
@@ -47,7 +47,7 @@ export default function Videos({ lang }: { lang: Lang }) {
               className={`rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
                 cat === key
                   ? "border-navy-800 bg-navy-800 text-white"
-                  : "border-navy-800/15 text-navy-800/70 hover:border-navy-800/40 hover:text-navy-900"
+                  : "border-navy-800/15 text-ink/70 hover:border-navy-800/40 hover:text-ink"
               }`}
             >
               {t(videosSection.filters[key], lang)}
@@ -85,7 +85,7 @@ export default function Videos({ lang }: { lang: Lang }) {
                       aria-label={t(videosSection.watch, lang)}
                       className="group absolute inset-0 flex items-center justify-center"
                     >
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-xl transition-transform duration-500 group-hover:scale-110">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-surface/90 text-ink shadow-xl transition-transform duration-500 group-hover:scale-110">
                         <Play className="ms-0.5 h-6 w-6 fill-current" />
                       </span>
                     </button>
@@ -104,7 +104,7 @@ export default function Videos({ lang }: { lang: Lang }) {
                 )}
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between text-[11px] text-navy-800/45">
+            <div className="mt-3 flex items-center justify-between text-[11px] text-ink/45">
               <span className="inline-flex items-center gap-1.5">
                 <Volume2 className="h-3.5 w-3.5" />
                 {t(active.doctor, lang)}
@@ -127,8 +127,8 @@ export default function Videos({ lang }: { lang: Lang }) {
                   data-delay={i * 0.05}
                   className={`group flex items-center gap-4 rounded-[2px] border p-2 text-start transition-colors ${
                     v.id === active.id
-                      ? "border-ember-500/50 bg-white"
-                      : "border-navy-800/10 bg-white/40 hover:border-navy-800/25 hover:bg-white/70"
+                      ? "border-ember-500/50 bg-surface"
+                      : "border-navy-800/10 bg-surface/40 hover:border-navy-800/25 hover:bg-surface/70"
                   }`}
                 >
                   <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-[2px] bg-navy-900/10">
@@ -147,10 +147,10 @@ export default function Videos({ lang }: { lang: Lang }) {
                     <span className="text-[10px] font-medium uppercase tracking-wider text-ember-600">
                       {t(v.badge, lang)}
                     </span>
-                    <div className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-navy-900">
+                    <div className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
                       {t(v.title, lang)}
                     </div>
-                    <div className="mt-1 text-[11px] text-navy-800/45">{t(v.doctor, lang)}</div>
+                    <div className="mt-1 text-[11px] text-ink/45">{t(v.doctor, lang)}</div>
                   </div>
                 </button>
               ))}

@@ -17,6 +17,7 @@
   --color-sand: #e9e1d4;
   --color-line: #ded4c5;
   --color-ink: #0a1b2a;
+  --color-surface: #ffffff;
   --color-muted: #5b6b7b;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
@@ -24,6 +25,25 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-porcelain: #061423;
+    --color-porcelain-2: #0a1d2e;
+    --color-sand: #102639;
+    --color-line: #1d3448;
+    --color-ink: #edf3f9;
+    --color-muted: #a7b6c6;
+    --color-surface: #0c1d2c;
+  }
+  [data-theme="dark"] [data-hero-photo] img,
+  [data-theme="dark"] .photo-multiply {
+    mix-blend-mode: normal;
+  }
+
+
   * {
     -webkit-tap-highlight-color: transparent;
   }
@@ -265,4 +285,31 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [data-hero-line], [data-hero-fade], [data-hero-stage] { transform: none; opacity: 1; }
+}
+
+/* Dark theme: overrides that must beat component-layer rules */
+[data-theme="dark"] .btn-outline-dark {
+  border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  color: var(--color-ink);
+}
+[data-theme="dark"] .btn-outline-dark:hover {
+  border-color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+[data-theme="dark"] .hairline {
+  background: color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+[data-theme="dark"] [data-hero-photo] img {
+  filter: brightness(0.95) saturate(0.97);
+}
+[data-theme="dark"] [data-hero-photo]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(115% 85% at 55% 42%, transparent 34%, var(--color-porcelain) 82%);
+}
+[data-theme="dark"] [data-hero-stage] img {
+  -webkit-mask-image: radial-gradient(125% 105% at 62% 42%, #000 52%, transparent 88%);
+  mask-image: radial-gradient(125% 105% at 62% 42%, #000 52%, transparent 88%);
 }

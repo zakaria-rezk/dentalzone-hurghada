@@ -5,7 +5,7 @@ import { t, ta, type Lang } from "@/lib/types";
 
 export function Technology({ lang }: { lang: Lang }) {
   return (
-    <section id="technology" className="relative overflow-hidden bg-white py-20 lg:py-28">
+    <section id="technology" className="relative overflow-hidden bg-surface py-20 lg:py-28">
       <div
         aria-hidden
         className="absolute inset-0"
@@ -25,14 +25,14 @@ export function Technology({ lang }: { lang: Lang }) {
           <div className="lg:col-span-8">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-900/45">{t(techSection.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/45">{t(techSection.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 max-w-[40rem] type-h2 text-navy-900">
+            <h2 data-reveal className="mt-5 max-w-[40rem] type-h2 text-ink">
               {t(techSection.title, lang)}
             </h2>
           </div>
           <div className="lg:col-span-4">
-            <p data-reveal className="type-body !text-navy-900/55">
+            <p data-reveal className="type-body !text-ink/55">
               {t(techSection.intro, lang)}
             </p>
           </div>
@@ -49,18 +49,18 @@ export function Technology({ lang }: { lang: Lang }) {
                 className="relative rounded-[2px] border border-line bg-porcelain/70 p-6 sm:p-8"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-ember-500/40 bg-white text-ember-500">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-ember-500/40 bg-surface text-ember-500">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="type-eyebrow text-navy-900/35">{t(item.tag, lang)}</span>
+                  <span className="type-eyebrow text-ink/35">{t(item.tag, lang)}</span>
                 </div>
-                <h3 className="mt-5 text-[1.2rem] font-semibold leading-snug text-navy-900">
+                <h3 className="mt-5 text-[1.2rem] font-semibold leading-snug text-ink">
                   {t(item.title, lang)}
                 </h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-navy-900/55">{t(item.body, lang)}</p>
+                <p className="mt-3 text-[13px] leading-relaxed text-ink/55">{t(item.body, lang)}</p>
                 <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
                   {ta(item.points, lang).map((p, k) => (
-                    <li key={k} className="flex items-start gap-2.5 text-[12.5px] leading-snug text-navy-900/70">
+                    <li key={k} className="flex items-start gap-2.5 text-[12.5px] leading-snug text-ink/70">
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ember-500" />
                       {p}
                     </li>
@@ -86,9 +86,9 @@ export function Guide({ lang }: { lang: Lang }) {
           <div className="lg:col-span-8">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-800/50">{t(guide.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/50">{t(guide.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 type-h2 text-navy-900">{t(guide.title, lang)}</h2>
+            <h2 data-reveal className="mt-5 type-h2 text-ink">{t(guide.title, lang)}</h2>
           </div>
           <div className="lg:col-span-4">
             <p data-reveal className="type-body">{t(guide.intro, lang)}</p>
@@ -101,20 +101,20 @@ export function Guide({ lang }: { lang: Lang }) {
               key={c.id}
               data-reveal
               data-delay={i * 0.05}
-              className="group relative flex flex-col justify-between rounded-[2px] border border-navy-800/10 bg-white/50 p-5 transition-colors hover:bg-white"
+              className="group relative flex flex-col justify-between rounded-[2px] border border-navy-800/10 bg-surface/50 p-5 transition-colors hover:bg-surface"
             >
               <div>
                 <span className="tabular text-[11px] font-semibold text-ember-500">
                   0{i + 1}
                 </span>
-                <h3 className="mt-3 text-[14px] font-semibold leading-snug text-navy-900">
+                <h3 className="mt-3 text-[14px] font-semibold leading-snug text-ink">
                   {t(c.title, lang)}
                 </h3>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{t(c.body, lang)}</p>
               </div>
               <ul className="mt-4 space-y-1.5 border-t border-navy-800/8 pt-4">
                 {ta(c.points, lang).map((p, k) => (
-                  <li key={k} className="flex items-start gap-2 text-[11.5px] leading-snug text-navy-800/60">
+                  <li key={k} className="flex items-start gap-2 text-[11.5px] leading-snug text-ink/60">
                     <Check className="mt-0.5 h-3 w-3 shrink-0 text-ember-500" />
                     {p}
                   </li>
@@ -133,8 +133,8 @@ export function Guide({ lang }: { lang: Lang }) {
               <Clock className="h-4 w-4" />
             </span>
             <div>
-              <div className="text-[13px] font-semibold text-navy-900">{t(guide.emergencyTitle, lang)}</div>
-              <p className="mt-1 max-w-2xl text-[12px] leading-relaxed text-navy-800/60">
+              <div className="text-[13px] font-semibold text-ink">{t(guide.emergencyTitle, lang)}</div>
+              <p className="mt-1 max-w-2xl text-[12px] leading-relaxed text-ink/60">
                 {t(guide.emergencyBody, lang)}
               </p>
             </div>
@@ -168,9 +168,9 @@ export function International({ lang }: { lang: Lang }) {
           <div className="lg:col-span-7">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-800/50">{t(international.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/50">{t(international.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 max-w-[34rem] type-h2 text-navy-900">
+            <h2 data-reveal className="mt-5 max-w-[34rem] type-h2 text-ink">
               {t(international.title, lang)}
             </h2>
           </div>
@@ -185,12 +185,12 @@ export function International({ lang }: { lang: Lang }) {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {international.steps.map((s, i) => (
               <div key={i} data-reveal data-delay={i * 0.08} className="relative">
-                <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-navy-800/15 bg-porcelain text-[12px] font-semibold text-navy-900">
+                <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-navy-800/15 bg-porcelain text-[12px] font-semibold text-ink">
                   {i + 1}
                 </div>
-                <h3 className="mt-5 text-[14.5px] font-semibold text-navy-900">{t(s.title, lang)}</h3>
+                <h3 className="mt-5 text-[14.5px] font-semibold text-ink">{t(s.title, lang)}</h3>
                 <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{t(s.body, lang)}</p>
-                <span className="mt-3 inline-block rounded-full border border-navy-800/12 px-2.5 py-1 text-[10px] text-navy-800/45">
+                <span className="mt-3 inline-block rounded-full border border-navy-800/12 px-2.5 py-1 text-[10px] text-ink/45">
                   {t(international.stepTag, lang)}
                 </span>
               </div>
@@ -203,7 +203,7 @@ export function International({ lang }: { lang: Lang }) {
           className="mt-12 flex flex-col items-start justify-between gap-5 rounded-[2px] border border-line bg-porcelain-2 p-6 sm:flex-row sm:items-center sm:p-8"
         >
           <div>
-            <h3 className="text-[1.1rem] font-semibold text-navy-900">{t(international.ctaTitle, lang)}</h3>
+            <h3 className="text-[1.1rem] font-semibold text-ink">{t(international.ctaTitle, lang)}</h3>
             <p className="mt-1.5 max-w-xl text-[12.5px] text-muted">{t(international.ctaBody, lang)}</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -238,9 +238,9 @@ export function Area({ lang }: { lang: Lang }) {
         <div className="lg:col-span-6">
           <div data-reveal className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-            <span className="type-eyebrow text-navy-800/50">{t(area.eyebrow, lang)}</span>
+            <span className="type-eyebrow text-ink/50">{t(area.eyebrow, lang)}</span>
           </div>
-          <h2 data-reveal className="mt-4 max-w-[30rem] type-h3 text-navy-900">
+          <h2 data-reveal className="mt-4 max-w-[30rem] type-h3 text-ink">
             {t(area.title, lang)}
           </h2>
           <p data-reveal className="mt-4 max-w-[34rem] type-body">
@@ -248,7 +248,7 @@ export function Area({ lang }: { lang: Lang }) {
           </p>
           <div data-reveal className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
             {area.points.map((p, i) => (
-              <span key={i} className="inline-flex items-center gap-2 text-[12px] font-medium text-navy-800/70">
+              <span key={i} className="inline-flex items-center gap-2 text-[12px] font-medium text-ink/70">
                 <MapPin className="h-3.5 w-3.5 text-ember-500" />
                 {t(p, lang)}
               </span>
@@ -259,14 +259,14 @@ export function Area({ lang }: { lang: Lang }) {
             href={site.maps}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-navy-800 underline decoration-ember-500/50 decoration-2 underline-offset-4 hover:text-ember-600"
+            className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-ink underline decoration-ember-500/50 decoration-2 underline-offset-4 hover:text-ember-600"
           >
             {t(international.cta2, lang)}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
         <div className="lg:col-span-6">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] border border-line bg-white">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] border border-line bg-surface">
             <Image
               src="/media/gallery/g-05.webp"
               alt={lang === "ar" ? "داخل عيادة Dental Zone بالغردقة" : "Inside Dental Zone in Hurghada"}

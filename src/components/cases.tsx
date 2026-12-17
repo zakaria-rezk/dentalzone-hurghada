@@ -77,12 +77,12 @@ export default function Cases({ lang }: { lang: Lang }) {
               <div>
                 <div className="flex items-center gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-                  <span className="type-eyebrow text-navy-900/45">{t(casesSection.eyebrow, lang)}</span>
+                  <span className="type-eyebrow text-ink/45">{t(casesSection.eyebrow, lang)}</span>
                 </div>
-                <h2 className="mt-2 type-h2 text-navy-900">{t(casesSection.title, lang)}</h2>
+                <h2 className="mt-2 type-h2 text-ink">{t(casesSection.title, lang)}</h2>
               </div>
-              <div className="hidden shrink-0 items-baseline gap-1 text-navy-900/40 sm:flex" dir="ltr">
-                <span className="type-h3 tabular-nums text-navy-900">{String(index + 1).padStart(2, "0")}</span>
+              <div className="hidden shrink-0 items-baseline gap-1 text-ink/40 sm:flex" dir="ltr">
+                <span className="type-h3 tabular-nums text-ink">{String(index + 1).padStart(2, "0")}</span>
                 <span className="text-[12px]">/ {String(N).padStart(2, "0")}</span>
               </div>
             </div>
@@ -107,15 +107,15 @@ export default function Cases({ lang }: { lang: Lang }) {
                     className="object-cover"
                   />
                 </div>
-                <div ref={handleRef} className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-white/85" style={{ left: "46%" }}>
-                  <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-lg">
+                <div ref={handleRef} className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-surface/85" style={{ left: "46%" }}>
+                  <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface/95 text-ink shadow-lg">
                     <MoveHorizontal className="h-4 w-4" />
                   </div>
                 </div>
                 <span className="absolute left-3 top-3 rounded-full bg-navy-900/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/90">
                   {t(casesSection.after, lang)}
                 </span>
-                <span className="absolute right-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-navy-900/70">
+                <span className="absolute right-3 top-3 rounded-full bg-surface/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/70">
                   {t(casesSection.before, lang)}
                 </span>
               </div>
@@ -125,9 +125,9 @@ export default function Cases({ lang }: { lang: Lang }) {
                 {cases.map((c, i) => (
                   <div key={c.id} ref={(el) => { infoRefs.current[i] = el; }} className="absolute inset-0" style={{ opacity: i === 0 ? 1 : 0 }}>
                     <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ember-600">{t(c.tag, lang)}</div>
-                    <h3 className="mt-2 type-h3 text-navy-900">{t(c.title, lang)}</h3>
-                    <p className="mt-2.5 max-w-[34rem] text-[13px] leading-relaxed text-navy-900/60 sm:text-[13.5px]">{t(c.desc, lang)}</p>
-                    <div className="mt-4 flex items-center gap-2 text-[11px] text-navy-900/40">
+                    <h3 className="mt-2 type-h3 text-ink">{t(c.title, lang)}</h3>
+                    <p className="mt-2.5 max-w-[34rem] text-[13px] leading-relaxed text-ink/60 sm:text-[13.5px]">{t(c.desc, lang)}</p>
+                    <div className="mt-4 flex items-center gap-2 text-[11px] text-ink/40">
                       <MoveHorizontal className="h-3.5 w-3.5" />
                       {t(casesSection.drag, lang)}
                     </div>
@@ -143,7 +143,7 @@ export default function Cases({ lang }: { lang: Lang }) {
               ))}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] leading-snug text-navy-900/35 sm:mt-4 sm:text-[11px]">
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] leading-snug text-ink/35 sm:mt-4 sm:text-[11px]">
               <span className="max-w-[46rem] leading-relaxed">{t(casesSection.disclaimer, lang)}</span>
             </div>
           </div>
@@ -155,9 +155,9 @@ export default function Cases({ lang }: { lang: Lang }) {
         <div className="shell py-16">
           <div className="flex items-center gap-2.5">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-            <span className="type-eyebrow text-navy-900/45">{t(casesSection.eyebrow, lang)}</span>
+            <span className="type-eyebrow text-ink/45">{t(casesSection.eyebrow, lang)}</span>
           </div>
-          <h2 className="mt-2 type-h2 text-navy-900">{t(casesSection.title, lang)}</h2>
+          <h2 className="mt-2 type-h2 text-ink">{t(casesSection.title, lang)}</h2>
           <div className="mt-8 space-y-10">
             {cases.map((c) => (
               <div key={c.id}>
@@ -168,8 +168,8 @@ export default function Cases({ lang }: { lang: Lang }) {
                   </div>
                 </div>
                 <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ember-600">{t(c.tag, lang)}</div>
-                <h3 className="mt-1.5 type-h3 text-navy-900">{t(c.title, lang)}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-navy-900/60">{t(c.desc, lang)}</p>
+                <h3 className="mt-1.5 type-h3 text-ink">{t(c.title, lang)}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-ink/60">{t(c.desc, lang)}</p>
               </div>
             ))}
           </div>

@@ -71,6 +71,7 @@ export const ui = {
   menu: { ar: "القائمة", en: "Menu" },
   openInMaps: { ar: "فتح الموقع في خرائط جوجل", en: "Open Location in Google Maps" },
   seeService: { ar: "تفاصيل الخدمة", en: "Service details" },
+  theme: { ar: "الوضع الليلي", en: "Dark mode", ru: "Тёмная тема", de: "Dunkelmodus" },
 };
 
 export const hero = {

@@ -28,14 +28,14 @@ export default function Reviews({ lang }: { lang: Lang }) {
           <div className="lg:col-span-8">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
-              <span className="type-eyebrow text-navy-900/45">{t(reviewsSection.eyebrow, lang)}</span>
+              <span className="type-eyebrow text-ink/45">{t(reviewsSection.eyebrow, lang)}</span>
             </div>
-            <h2 data-reveal className="mt-5 type-h2 text-navy-900">
+            <h2 data-reveal className="mt-5 type-h2 text-ink">
               {t(reviewsSection.title, lang)}
             </h2>
           </div>
           <div className="lg:col-span-4">
-            <p data-reveal className="type-body !text-navy-900/55">
+            <p data-reveal className="type-body !text-ink/55">
               {t(reviewsSection.intro, lang)}
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
               <Quote className="h-8 w-8 text-ember-500/60" />
               <blockquote
                 key={r.id}
-                className="mt-5 max-w-[38rem] text-[clamp(1rem,1.6vw,1.3rem)] font-medium leading-[1.7] text-navy-900/90"
+                className="mt-5 max-w-[38rem] text-[clamp(1rem,1.6vw,1.3rem)] font-medium leading-[1.7] text-ink/90"
                 dir={r.quote.lang === "ar" ? "rtl" : "ltr"}
               >
                 {r.quote.lang === "ar" ? r.translation.ar : r.quote.text}
@@ -63,7 +63,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
                     {showTrans ? t(reviewsSection.hideTranslation, lang) : t(reviewsSection.seeTranslation, lang)}
                   </button>
                   {showTrans && (
-                    <p className="mt-3 max-w-[36rem] text-[13px] leading-relaxed text-navy-900/55">
+                    <p className="mt-3 max-w-[36rem] text-[13px] leading-relaxed text-ink/55">
                       {t(r.translation, lang)}
                     </p>
                   )}
@@ -75,17 +75,17 @@ export default function Reviews({ lang }: { lang: Lang }) {
                   {Array.from({ length: r.rating }).map((_, k) => (
                     <Star key={k} className="h-3.5 w-3.5 fill-ember-500 text-ember-500" />
                   ))}
-                  <span className="ms-1.5 tabular text-[12px] font-semibold text-navy-900/80">
+                  <span className="ms-1.5 tabular text-[12px] font-semibold text-ink/80">
                     {r.rating.toFixed(1)}
                   </span>
                 </div>
-                <span className="text-[13px] font-semibold text-navy-900">{r.name}</span>
-                <span className="text-[11.5px] text-navy-900/40">{t(r.origin, lang)}</span>
-                <span className="rounded-full border border-navy-900/15 px-2.5 py-1 text-[10px] text-navy-900/55">
+                <span className="text-[13px] font-semibold text-ink">{r.name}</span>
+                <span className="text-[11.5px] text-ink/40">{t(r.origin, lang)}</span>
+                <span className="rounded-full border border-navy-900/15 px-2.5 py-1 text-[10px] text-ink/55">
                   {t(r.date, lang)}
                 </span>
               </div>
-              <div className="mt-2 text-[11px] text-navy-900/35">
+              <div className="mt-2 text-[11px] text-ink/35">
                 {t(r.treatment, lang)} — {t(reviewsSection.source, lang)}
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={lang === "ar" ? "السابق" : "Previous"}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 transition-colors hover:border-ember-500"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/15 text-ink transition-colors hover:border-ember-500"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -103,7 +103,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={() => go(1)}
                 aria-label={lang === "ar" ? "التالي" : "Next"}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 transition-colors hover:border-ember-500"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-900/15 text-ink transition-colors hover:border-ember-500"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -137,14 +137,14 @@ export default function Reviews({ lang }: { lang: Lang }) {
                     setShowTrans(false);
                   }}
                   className={`flex items-center justify-between gap-4 px-4 py-3.5 text-start transition-colors ${
-                    k === i ? "bg-white" : "bg-white/50 hover:bg-white/80"
+                    k === i ? "bg-surface" : "bg-surface/50 hover:bg-surface/80"
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="truncate text-[12.5px] font-semibold text-navy-900/90">{rev.name}</div>
-                    <div className="truncate text-[11px] text-navy-900/40">{t(rev.treatment, lang)}</div>
+                    <div className="truncate text-[12.5px] font-semibold text-ink/90">{rev.name}</div>
+                    <div className="truncate text-[11px] text-ink/40">{t(rev.treatment, lang)}</div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1 text-[11px] text-navy-900/55">
+                  <div className="flex shrink-0 items-center gap-1 text-[11px] text-ink/55">
                     <Star className="h-3 w-3 fill-ember-500 text-ember-500" />
                     {rev.rating.toFixed(1)}
                   </div>

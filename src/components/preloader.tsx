@@ -100,7 +100,7 @@ export default function Preloader() {
           className="mt-6 h-px w-40 origin-center bg-ember-500/70 md:w-56"
         />
         <div className="mt-5 overflow-hidden">
-          <div data-pre-word className="type-eyebrow text-navy-900/55">
+          <div data-pre-word className="type-eyebrow text-ink/55">
             Dental Zone — Hurghada
           </div>
         </div>
