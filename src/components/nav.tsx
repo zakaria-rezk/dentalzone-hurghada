@@ -64,10 +64,19 @@ export default function Nav({
     e.preventDefault();
     setOpen(false);
     const header = 84;
+    const docTop = (el: HTMLElement) => {
+      let y = 0;
+      let node: HTMLElement | null = el;
+      while (node) {
+        y += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      return y;
+    };
     const settle = () => {
       const started = Date.now();
       const chase = () => {
-        const delta = target.getBoundingClientRect().top - header;
+        const delta = docTop(target) - header - window.scrollY;
         if (Math.abs(delta) > 3) window.scrollBy({ top: delta, behavior: "auto" });
         if (Date.now() - started < 2600) window.setTimeout(chase, 80);
       };
