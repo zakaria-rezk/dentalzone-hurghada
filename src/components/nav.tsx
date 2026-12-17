@@ -65,13 +65,11 @@ export default function Nav({
     setOpen(false);
     const header = 84;
     const settle = () => {
-      let tries = 0;
+      const started = Date.now();
       const chase = () => {
         const delta = target.getBoundingClientRect().top - header;
-        if (Math.abs(delta) < 3 || tries > 90) return;
-        tries += 1;
-        window.scrollBy({ top: delta, behavior: "auto" });
-        requestAnimationFrame(chase);
+        if (Math.abs(delta) > 3) window.scrollBy({ top: delta, behavior: "auto" });
+        if (Date.now() - started < 2600) window.setTimeout(chase, 80);
       };
       chase();
     };
