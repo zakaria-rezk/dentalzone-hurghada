@@ -116,7 +116,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           {/* the doctor: original photograph as a column, bleeding off the page edge */}
           <div data-hero-photo className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] lg:block">
             <Image
-              src="/media/doctors/dr-1.webp"
+              src="/media/doctors/dr-1-alpha.webp"
               alt={t(hero.portraitName, lang)}
               fill
               priority
@@ -136,7 +136,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             {phone ? (
               <div className="absolute inset-y-0 end-0 w-[64%]">
                 <Image
-                  src="/media/doctors/dr-1.webp"
+                  src="/media/doctors/dr-1-alpha.webp"
                   alt=""
                   fill
                   priority
@@ -197,7 +197,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line/90 pt-4 sm:mt-9 lg:w-[104%]"
               >
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-porcelain-2 lg:hidden">
-                  <Image src="/media/doctors/dr-1.webp" alt={t(hero.portraitName, lang)} fill sizes="40px" className="object-cover object-[50%_18%]" />
+                  <Image src="/media/doctors/dr-1-alpha.webp" alt={t(hero.portraitName, lang)} fill sizes="40px" className="object-cover object-[50%_18%]" />
                 </div>
                 <div>
                   <div className="text-[13.5px] font-semibold text-ink">{t(hero.portraitName, lang)}</div>
