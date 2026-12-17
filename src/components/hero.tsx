@@ -83,7 +83,6 @@ export default function Hero({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
     const q = gsap.utils.selector(root);
     const st = ScrollTrigger.create({
@@ -92,10 +91,17 @@ export default function Hero({ lang }: { lang: Lang }) {
       end: "bottom bottom",
       scrub: true,
       onUpdate: (self) => {
-        heroScroll.p = self.progress;
-        gsap.set(q("[data-hero-text]"), { y: -self.progress * 96, opacity: 1 - self.progress * 1.2 });
-        gsap.set(q("[data-hero-photo]"), { y: self.progress * 60 });
-        gsap.set(q("[data-hero-strip]"), { opacity: 1 - self.progress * 1.8 });
+        const p = self.progress;
+        heroScroll.p = p;
+        const wide = window.innerWidth >= 1024;
+        gsap.set(q("[data-hero-text]"), {
+          y: -p * (wide ? 96 : 40),
+          opacity: Math.max(0, 1 - Math.max(0, p - (wide ? 0.52 : 0.12)) * (wide ? 4.2 : 3.6)),
+        });
+        gsap.set(q("[data-hero-photo]"), { y: p * 60 });
+        gsap.set(q("[data-hero-strip]"), { opacity: 1 - p * 1.8 });
+        // phones: the section needs the room the faded copy leaves behind
+        if (!wide) gsap.set(q("[data-hero-canvas]"), { height: 100 + p * 95 + "%" });
       },
     });
     const onMove = (e: PointerEvent) => {
@@ -111,8 +117,8 @@ export default function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section id="top" ref={root} className={`relative isolate bg-porcelain ${ready ? "hero-in" : ""}`}>
-      <div ref={wrap} className="relative lg:h-[200svh]">
-        <div className="relative flex min-h-[100svh] flex-col overflow-hidden lg:sticky lg:top-0 lg:h-[100svh]">
+      <div ref={wrap} className="relative h-[190svh] lg:h-[200svh]">
+        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
           {/* the doctor: original photograph as a column, bleeding off the page edge */}
           <div data-hero-photo className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] lg:block">
             <Image
@@ -148,9 +154,11 @@ export default function Hero({ lang }: { lang: Lang }) {
               </div>
             ) : null}
             {gl ? (
-              <CanvasBoundary>
-                <HeroCanvas side={lang === "ar" ? -1 : 1} transparent={phone} />
-              </CanvasBoundary>
+              <div data-hero-canvas className="absolute inset-x-0 top-0 h-full">
+                <CanvasBoundary>
+                  <HeroCanvas side={lang === "ar" ? -1 : 1} transparent={phone} />
+                </CanvasBoundary>
+              </div>
             ) : null}
           </div>
 
