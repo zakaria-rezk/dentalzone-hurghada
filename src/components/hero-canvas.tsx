@@ -190,7 +190,7 @@ function ContactShadow() {
 }
 
 /** The section is already there; the camera only moves in to it and back out. */
-function CameraRig({ focus }: { focus: React.MutableRefObject<THREE.Vector3> }) {
+function CameraRig({ focus, crown }: { focus: React.MutableRefObject<THREE.Vector3>; crown: React.MutableRefObject<THREE.Vector3> }) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const compact = useThree((s) => s.size.width < 768);
   const aim = useRef(new THREE.Vector3());
@@ -200,11 +200,17 @@ function CameraRig({ focus }: { focus: React.MutableRefObject<THREE.Vector3> }) 
     const p = heroScroll.p;
     const k = THREE.MathUtils.smoothstep(p, 0.16, 0.5);
     const back = THREE.MathUtils.smoothstep(p, 0.82, 0.97);
-    const near = compact ? 4.55 : 3.55;
+    const near = compact ? 3.9 : 3.55;
     const d = THREE.MathUtils.lerp(THREE.MathUtils.lerp(6.6, near, k), 6.6, back);
-    const f = focus.current;
-    aim.current.set(f.x * 0.6, f.y * 0.5, f.z);
-    pos.current.set(f.x * 0.55, f.y * 0.42, d);
+    const f = compact ? crown.current : focus.current;
+    if (compact) {
+      const m = Math.min(1, heroScroll.p * 1.6);
+      aim.current.set(f.x * m, THREE.MathUtils.lerp(0.12, f.y, m), f.z * m);
+      pos.current.set(f.x * m, THREE.MathUtils.lerp(0.04, f.y, m), d);
+    } else {
+      aim.current.set(f.x * 0.6, f.y * 0.5, f.z);
+      pos.current.set(f.x * 0.55, f.y * 0.42, d);
+    }
     camera.position.lerp(pos.current, 0.12);
     camera.lookAt(aim.current);
   });
@@ -212,7 +218,7 @@ function CameraRig({ focus }: { focus: React.MutableRefObject<THREE.Vector3> }) 
   return null;
 }
 
-function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: React.MutableRefObject<THREE.Vector3> }) {
+function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; focus: React.MutableRefObject<THREE.Vector3>; crown: React.MutableRefObject<THREE.Vector3> }) {
   const group = useRef<THREE.Group>(null);
   const form = useRef<THREE.Group>(null);
 
@@ -441,18 +447,19 @@ function Enamel({ side, plain, focus }: { side: 1 | -1; plain?: boolean; focus: 
     g.quaternion.slerp(tmpQ, 0.1);
     // phones: sit beside the portrait at rest, drift toward centre as the section opens and grows
     const m = Math.min(1, p * 1.6);
-    const tx = compact ? THREE.MathUtils.lerp(baseX, side * 0.12, m) : baseX;
-    const ty = compact ? THREE.MathUtils.lerp(-0.5, -0.28, m) : 0.02 + p * 0.34;
+    const tx = compact ? THREE.MathUtils.lerp(side * 0.48, side * 0.02, m) : baseX;
+    const ty = compact ? THREE.MathUtils.lerp(0.75, 0, m) : 0.02 + p * 0.34;
     g.position.x = THREE.MathUtils.lerp(g.position.x, tx + px * 0.2, 0.05);
     g.position.y = THREE.MathUtils.lerp(
       g.position.y,
       ty - py * 0.09 + Math.sin(t * 0.85) * 0.07 * idle,
       0.06,
     );
-    const s = baseScale * (1 + p * (compact ? 0.16 : 0.14));
+    const s = compact ? THREE.MathUtils.lerp(0.75, 1.18, m) : baseScale * (1 + p * 0.14);
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, s, 0.08));
 
     if (form.current && !reduced()) form.current.rotation.z = 0.16 + Math.sin(t * 0.34) * 0.05;
+    crown.current.copy(g.position).addScaledVector(aim, 0.32 * g.scale.x);
   });
 
   return (
@@ -492,6 +499,7 @@ export default function HeroCanvas({
   flight?: boolean;
 }) {
   const focusRef = useRef(new THREE.Vector3(0, 0, 0));
+  const crownRef = useRef(new THREE.Vector3(0, 0, 0));
   return (
     <Canvas
       dpr={[1, 1.7]}
@@ -522,8 +530,8 @@ export default function HeroCanvas({
       <pointLight position={[-1.6, -1.9, 2.2]} intensity={9} color="#ffa95e" />
       <pointLight position={[1.9, 1.4, -1.6]} intensity={5} color="#ffd9b0" />
       {transparent ? null : <ContactShadow />}
-      {flight ? <CameraRig focus={focusRef} /> : null}
-      <Enamel side={side} plain={transparent} focus={focusRef} />
+      {flight ? <CameraRig focus={focusRef} crown={crownRef} /> : null}
+      <Enamel side={side} plain={transparent} focus={focusRef} crown={crownRef} />
     </Canvas>
   );
 }

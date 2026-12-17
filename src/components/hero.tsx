@@ -100,8 +100,6 @@ export default function Hero({ lang }: { lang: Lang }) {
         });
         gsap.set(q("[data-hero-photo]"), { y: p * 60 });
         gsap.set(q("[data-hero-strip]"), { opacity: 1 - p * 1.8 });
-        // phones: the section needs the room the faded copy leaves behind
-        if (!wide) gsap.set(q("[data-hero-canvas]"), { height: 100 + p * 95 + "%" });
       },
     });
     const onMove = (e: PointerEvent) => {
@@ -140,7 +138,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[42svh] min-h-[270px] lg:inset-x-auto lg:inset-y-0 lg:end-[28%] lg:top-auto lg:h-full lg:w-[40%]"
           >
             {phone ? (
-              <div className="absolute inset-y-0 end-0 w-[64%]">
+              <div className="absolute inset-y-0 end-0 w-[48%]">
                 <Image
                   src="/media/doctors/dr-1-alpha.webp"
                   alt=""
@@ -154,7 +152,7 @@ export default function Hero({ lang }: { lang: Lang }) {
               </div>
             ) : null}
             {gl ? (
-              <div data-hero-canvas className="absolute inset-x-0 top-0 h-full">
+              <div data-hero-canvas className="absolute inset-x-0 top-0 h-[100svh] lg:h-full">
                 <CanvasBoundary>
                   <HeroCanvas side={lang === "ar" ? -1 : 1} transparent={phone} />
                 </CanvasBoundary>
