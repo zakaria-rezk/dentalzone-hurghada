@@ -86,10 +86,10 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
   const waHref = `https://wa.me/${site.whatsapp}`;
 
   return (
-    <section id="smile-check" className="relative overflow-hidden bg-porcelain py-16 lg:py-20">
+    <section id="smile-check" className="relative overflow-hidden bg-porcelain-2 py-16 lg:py-20">
       <div className="shell relative">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="lg:col-span-5">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
               <span className="type-eyebrow text-ink/45">{t(smileCheckCopy.eyebrow, lang)}</span>
@@ -101,9 +101,9 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
               {t(smileCheckCopy.intro, lang)}
             </p>
           </div>
-        </div>
 
-        <div className="mt-10 max-w-[52rem] overflow-hidden rounded-[2px] border border-line bg-surface">
+          <div className="lg:col-span-7">
+        <div className="overflow-hidden rounded-[2px] border border-line bg-surface">
           <div className="h-[2px] w-full bg-ink/10" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done ? total : step} aria-label={t(smileCheckCopy.eyebrow, lang)}>
             <div
               className="h-full bg-ember-500 transition-[width] duration-500 ease-out motion-reduce:transition-none"
@@ -236,6 +236,8 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
                 </div>
               )}
             </div>
+          </div>
+        </div>
           </div>
         </div>
       </div>

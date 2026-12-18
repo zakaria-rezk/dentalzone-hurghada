@@ -33,6 +33,7 @@ export default function PageShell({ lang }: { lang: Lang }) {
         <LeadDoctor lang={lang} />
         <Philosophy lang={lang} />
         <ServicesRun lang={lang} base={base} />
+        <SmileCheck lang={lang} base={base} />
         <Cases lang={lang} />
         <Videos lang={lang} />
         <Team lang={lang} base={base} />
@@ -40,7 +41,6 @@ export default function PageShell({ lang }: { lang: Lang }) {
         <Guide lang={lang} />
         <International lang={lang} />
         <Area lang={lang} />
-        <SmileCheck lang={lang} base={base} />
         <Reviews lang={lang} />
         <SocialBand lang={lang} />
         <Gallery lang={lang} />
