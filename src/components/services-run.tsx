@@ -89,7 +89,7 @@ export default function ServicesRun({ lang, base }: Props) {
       <div
         ref={scroller}
         dir="ltr"
-        className="relative snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="relative snap-x snap-mandatory scroll-pl-5 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="flex w-max gap-4 px-5 pb-1 sm:gap-6 sm:px-8">
           {services.map((s, i) => (
@@ -97,7 +97,7 @@ export default function ServicesRun({ lang, base }: Props) {
               key={s.slug}
               href={`${base}/services/${s.slug}`}
               dir={lang === "ar" ? "rtl" : "ltr"}
-              className={`group relative flex h-[54svh] max-h-[420px] w-[78vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-sm border transition-all duration-700 ease-out sm:w-[38vw] lg:w-[27vw] ${
+              className={`group relative flex h-[54svh] max-h-[420px] w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-sm border transition-all duration-700 ease-out sm:w-[38vw] lg:w-[27vw] ${
                 i === active
                   ? "scale-100 border-navy-900/25 bg-sand opacity-100 shadow-[0_24px_60px_-40px_rgba(3,38,78,0.5)]"
                   : "scale-[0.965] border-line/60 bg-sand/40 opacity-60"
@@ -134,8 +134,8 @@ export default function ServicesRun({ lang, base }: Props) {
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 end-0 w-14 bg-gradient-to-l from-porcelain to-transparent sm:w-24" />
 
-      <div className="shell mt-5 flex items-center gap-3">
-        <div className="flex flex-1 items-center gap-1" role="tablist" aria-label={t(servicesSection.title, lang)}>
+      <div className="shell mt-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+        <div className="flex w-full flex-1 items-center gap-1" role="tablist" aria-label={t(servicesSection.title, lang)}>
           {services.map((s, i) => (
             <button
               key={s.slug}
