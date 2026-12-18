@@ -76,7 +76,7 @@ export default function Videos({ lang }: { lang: Lang }) {
                       alt={t(active.title, lang)}
                       fill
                       sizes="(max-width: 1024px) 100vw, 55vw"
-                      className="object-cover object-[50%_28%]"
+                      className="object-cover object-[50%_46%]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
                     <button
