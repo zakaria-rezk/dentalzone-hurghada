@@ -104,7 +104,7 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
         </div>
 
         <div className="mt-10 overflow-hidden rounded-[2px] border border-line bg-surface">
-          <div className="h-[2px] w-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done ? total : step} aria-label={t(smileCheckCopy.eyebrow, lang)}>
+          <div className="h-[2px] w-full bg-ink/10" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done ? total : step} aria-label={t(smileCheckCopy.eyebrow, lang)}>
             <div
               className="h-full bg-ember-500 transition-[width] duration-500 ease-out motion-reduce:transition-none"
               style={{ width: `${pct}%` }}
@@ -123,7 +123,7 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
                 <ArrowRight className="hidden h-3.5 w-3.5 rtl:block" />
                 {t(smileCheckCopy.back, lang)}
               </button>
-              <span className="tabular text-[12px] font-medium text-ink/40">
+              <span dir="ltr" className="tabular text-[12px] font-medium text-ink/40">
                 {done ? `${total} / ${total}` : `${step + 1} / ${total}`}
               </span>
             </div>
