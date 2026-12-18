@@ -376,6 +376,9 @@ button {
 }
 
 
+[data-theme="light"] .dr-arch {
+  display: none;
+}
 [data-theme="light"] .dr-ring {
   display: none;
 }

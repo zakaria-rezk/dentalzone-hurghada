@@ -16,7 +16,7 @@ export default function LeadDoctor({ lang }: { lang: Lang }) {
             <div className="relative">
               <div
                 aria-hidden
-                className="absolute -inset-x-6 -top-6 bottom-10 rounded-t-full border border-navy-800/10"
+                className="dr-arch absolute -inset-x-6 -top-6 bottom-10 rounded-t-full border border-navy-800/10"
               />
               <div className="relative aspect-[4/5] w-full">
                 <Image
