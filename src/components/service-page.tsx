@@ -105,33 +105,36 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
               </ul>
             </div>
 
-            <div className="mt-12 flex flex-col gap-5 rounded-[2px] border border-line bg-surface p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-porcelain-2 sm:h-20 sm:w-20">
+            <div className="mt-12 grid overflow-hidden rounded-[2px] border border-line bg-surface sm:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
+              <div className="relative aspect-[4/5] w-full bg-porcelain-2 sm:aspect-auto">
                 <Image
-                  src="/media/doctors/dr-1-alpha.webp"
+                  src="/media/doctors/dr-1.webp"
                   alt={t(servicesSection.pageDoctor, lang)}
                   fill
-                  sizes="80px"
-                  className="object-cover object-[50%_18%]"
+                  sizes="(max-width: 640px) 100vw, 240px"
+                  className="object-cover object-[50%_15%]"
                 />
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink/40">
-                  {t(servicesSection.pageDoctor, lang)}
+              <div className="flex flex-col justify-center gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink/40">
+                    {t(servicesSection.pageDoctor, lang)}
+                  </div>
+                  <div className="mt-2 text-[clamp(1.05rem,1.6vw,1.3rem)] font-semibold leading-snug text-ink">
+                    {service.attribution ? t(service.attribution, lang) : t(servicesSection.pageDoctor, lang)}
+                  </div>
+                  <div className="mt-1.5 text-[13px] text-ink/60">{t(site.tagline, lang)}</div>
+                  <a
+                    href={`tel:${site.phone.intl}`}
+                    className="mt-3 inline-flex items-center gap-2 text-[13px] font-medium text-ink/80 transition-colors hover:text-ember-600"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-ember-500" />
+                    <span dir="ltr" className="tabular">{site.phone.display}</span>
+                  </a>
                 </div>
-                <div className="mt-1 text-[15px] font-semibold text-ink">
-                  {service.attribution ? t(service.attribution, lang) : t(servicesSection.pageDoctor, lang)}
-                </div>
-                <div className="mt-1 text-[12px] text-ink/55">{t(site.tagline, lang)}</div>
-              </div>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <a href={`tel:${site.phone.intl}`} className="btn btn-outline-dark !py-2.5 !text-[12px]">
-                  <Phone className="h-3.5 w-3.5" />
-                  {site.phone.display}
-                </a>
-                <a href={`${base}#contact`} className="btn btn-ember !py-2.5 !text-[12px]">
+                <a href={`${base}#contact`} className="btn btn-ember shrink-0 self-start !py-3 !text-[13px] lg:self-auto">
                   {t(servicesSection.pageCta, lang)}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
