@@ -106,13 +106,14 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
             </div>
 
             <div className="mt-12 grid overflow-hidden rounded-[2px] border border-line bg-surface sm:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
-              <div className="relative aspect-[4/5] w-full bg-porcelain-2 sm:aspect-auto">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-porcelain-2 sm:aspect-auto">
+                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_18%,#123049_0%,#0c1d2c_62%,#0a1a29_100%)]" />
                 <Image
-                  src="/media/doctors/dr-1.webp"
+                  src="/media/doctors/dr-1-alpha.webp"
                   alt={t(servicesSection.pageDoctor, lang)}
                   fill
                   sizes="(max-width: 640px) 100vw, 240px"
-                  className="team-photo object-cover object-[50%_15%]"
+                  className="team-photo object-contain object-bottom"
                 />
               </div>
               <div className="flex flex-col justify-center gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
