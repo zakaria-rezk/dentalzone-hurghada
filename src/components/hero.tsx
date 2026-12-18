@@ -310,14 +310,14 @@ export default function Hero({ lang }: { lang: Lang }) {
             <div
               data-hero-fade
               style={{ ["--d" as string]: "0.56s" }}
-              className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line/90 pt-3 sm:mt-9 sm:pt-4 xl:w-[104%]"
+              className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-4 border-t border-line/90 pt-4 sm:mt-9 sm:gap-y-3 sm:pt-4 xl:w-[104%]"
             >
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-porcelain-2 xl:hidden">
+              <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-porcelain-2 xl:hidden">
                 <Image src="/media/doctors/dr-1-alpha.webp" alt={t(hero.portraitName, lang)} fill sizes="40px" className="object-cover object-[50%_18%]" />
               </div>
               <div>
-                <div className="text-[13.5px] font-semibold text-ink">{t(hero.portraitName, lang)}</div>
-                <div className="mt-0.5 text-[11px] text-ink/50">{t(hero.portraitRole, lang)}</div>
+                <div className="text-[14.5px] font-semibold text-ink">{t(hero.portraitName, lang)}</div>
+                <div className="mt-1 text-[12px] text-ink/55">{t(hero.portraitRole, lang)}</div>
               </div>
               <span className="hidden h-8 w-px bg-line sm:block" />
               <a
@@ -329,12 +329,12 @@ export default function Hero({ lang }: { lang: Lang }) {
                 {site.phone.display}
               </a>
               <span className="hidden h-8 w-px bg-line sm:block" />
-              <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink/35">
+              <span className="w-full text-[11.5px] font-medium tracking-[0.06em] text-ink/45 sm:w-auto sm:text-[10.5px] sm:uppercase sm:tracking-[0.14em] sm:text-ink/35">
                 {DISCIPLINES[lang]}
               </span>
             </div>
 
-            <p className="mt-4 text-[11px] leading-relaxed text-ink/40 xl:hidden">{t(site.address, lang)}</p>
+            <p className="mt-5 text-[11.5px] leading-relaxed text-ink/45 xl:hidden">{t(site.address, lang)}</p>
           </div>
         </div>
 
