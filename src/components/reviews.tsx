@@ -21,7 +21,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
       <div aria-hidden className="review-wash absolute inset-0" />
       <div className="shell relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-9">
             <div data-reveal className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
               <span className="type-eyebrow text-ink/45">{t(reviewsSection.eyebrow, lang)}</span>
@@ -30,11 +30,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
               {t(reviewsSection.title, lang)}
             </h2>
           </div>
-          <div className="lg:col-span-4">
-            <p data-reveal className="type-body !text-ink/55">
-              {t(reviewsSection.intro, lang)}
-            </p>
-          </div>
+
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -123,6 +119,9 @@ export default function Reviews({ lang }: { lang: Lang }) {
           </div>
 
           <div className="lg:col-span-5">
+            <p data-reveal className="mb-5 max-w-[30rem] text-[12.5px] leading-relaxed text-ink/55">
+              {t(reviewsSection.intro, lang)}
+            </p>
             <div className="grid gap-px overflow-hidden rounded-[2px] bg-line">
               {reviews.map((rev, k) => (
                 <button
