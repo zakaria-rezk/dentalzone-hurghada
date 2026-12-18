@@ -206,8 +206,8 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
                   <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                     <a href={`${base}#contact`} className="btn btn-ember w-full sm:w-auto">
                       {t(ui.bookLong, lang)}
-                      <ArrowLeft className="h-4 w-4 rtl:hidden" />
-                      <ArrowRight className="hidden h-4 w-4 rtl:block" />
+                      <ArrowRight className="h-4 w-4 rtl:hidden" />
+                      <ArrowLeft className="hidden h-4 w-4 rtl:block" />
                     </a>
                     <a
                       href={waHref}
