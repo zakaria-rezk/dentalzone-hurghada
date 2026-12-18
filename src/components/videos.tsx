@@ -76,7 +76,7 @@ export default function Videos({ lang }: { lang: Lang }) {
                       alt={t(active.title, lang)}
                       fill
                       sizes="(max-width: 1024px) 100vw, 55vw"
-                      className="object-cover object-top"
+                      className="object-cover object-[50%_28%]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
                     <button
@@ -137,14 +137,14 @@ export default function Videos({ lang }: { lang: Lang }) {
                       alt={t(v.title, lang)}
                       fill
                       sizes="64px"
-                      className="object-cover object-top"
+                      className="object-cover object-[50%_32%]"
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-navy-950/25">
                       <Play className="h-4 w-4 fill-white text-white" />
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-medium uppercase tracking-wider text-ember-600">
+                    <span className="block text-[10px] font-medium leading-snug text-ember-600">
                       {t(v.badge, lang)}
                     </span>
                     <div className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
