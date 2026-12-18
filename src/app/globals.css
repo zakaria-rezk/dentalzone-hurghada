@@ -362,8 +362,11 @@ button {
   mix-blend-mode: normal !important;
 }
 [data-theme="light"] .portrait-fade {
-  -webkit-mask-image: linear-gradient(to right, #000 74%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 52%, transparent 92%);
+  mask-image: linear-gradient(to right, #000 52%, transparent 92%);
+}
+[data-theme="light"] .portrait-veil {
+  display: none;
 }
 [data-theme="light"] .still-light {
   filter: drop-shadow(0 22px 30px rgba(10, 27, 42, 0.22));
@@ -372,8 +375,11 @@ button {
   display: none !important;
 }
 [data-theme="dark"] [data-theme="light"] .portrait-fade {
-  -webkit-mask-image: linear-gradient(to right, #000 74%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 52%, transparent 92%);
+  mask-image: linear-gradient(to right, #000 52%, transparent 92%);
+}
+[data-theme="light"] .portrait-veil {
+  display: none;
 }
 [data-theme="light"] .still-light {
   filter: drop-shadow(0 22px 30px rgba(10, 27, 42, 0.22));

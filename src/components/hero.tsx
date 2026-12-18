@@ -216,9 +216,9 @@ export default function Hero({ lang }: { lang: Lang }) {
             sizes="30vw"
             className="portrait-fade photo-multiply object-cover object-[50%_16%] mix-blend-multiply"
           />
-          <div className="absolute inset-y-0 start-0 w-24 bg-gradient-to-r from-porcelain via-porcelain/80 to-transparent rtl:bg-gradient-to-l" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-porcelain via-porcelain/70 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-porcelain/90 to-transparent" />
+          <div className="portrait-veil absolute inset-y-0 start-0 w-24 bg-gradient-to-r from-porcelain via-porcelain/80 to-transparent rtl:bg-gradient-to-l" />
+          <div className="portrait-veil absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-porcelain via-porcelain/70 to-transparent" />
+          <div className="portrait-veil absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-porcelain/90 to-transparent" />
         </div>
 
         {/* the 3D stage: mobile = its own band, desktop = the space between photo and type */}
