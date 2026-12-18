@@ -103,7 +103,7 @@ export function Philosophy({ lang }: { lang: Lang }) {
   return (
     <section id="philosophy" className="relative overflow-hidden bg-porcelain-2 py-16 lg:py-24">
       <div aria-hidden className="phi-wash absolute inset-0" />
-      <div aria-hidden className="absolute -start-24 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full border border-navy-900/[0.06]" />
+      <div aria-hidden className="dr-ring absolute -start-24 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full border border-navy-900/[0.06]" />
       <div className="shell relative">
         <div className="flex items-center gap-3">
           <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
