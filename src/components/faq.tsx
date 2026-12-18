@@ -55,11 +55,17 @@ export default function Faq({ lang }: { lang: Lang }) {
                         {t(item.q, lang)}
                       </span>
                     </span>
-                    <Plus
-                      className={`mt-0.5 h-4 w-4 shrink-0 text-ink/40 transition-transform duration-300 ${
-                        isOpen ? "rotate-45 text-ember-500" : ""
+                    <span
+                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+                        isOpen
+                          ? "border-ember-500 text-ember-500"
+                          : "border-line text-ink/55 group-hover:border-ink/35 group-hover:text-ink"
                       }`}
-                    />
+                    >
+                      <Plus
+                        className={`h-3.5 w-3.5 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
+                      />
+                    </span>
                   </button>
                   <div
                     className="grid transition-[grid-template-rows] duration-500 ease-out"

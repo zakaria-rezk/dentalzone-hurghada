@@ -76,7 +76,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
               </div>
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[3px] border border-navy-900/10 shadow-[0_30px_70px_-50px_rgba(3,38,78,0.6)]">
-                  <Image src={service.image} alt={t(service.imageCaption, lang)} fill priority sizes="(max-width:1024px) 100vw, 40vw" className="scale-[1.06] object-cover" />
+                  <Image src={service.image} alt={t(service.imageCaption, lang)} fill priority sizes="(max-width:1024px) 100vw, 40vw" className="object-cover" />
                 </div>
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
               </div>
             </div>
 
-            <aside className="lg:col-span-5">
+            <aside className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
               <div className="rounded-[2px] border border-navy-800/10 bg-surface p-5">
                 <div className="type-eyebrow text-ink/40">{t(servicesSection.pageDoctor, lang)}</div>
                 <div className="mt-2 text-[13.5px] font-semibold text-ink">
