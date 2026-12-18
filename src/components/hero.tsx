@@ -225,7 +225,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         <div
           ref={stage}
           data-hero-stage
-          className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[42svh] min-h-[270px] sm:h-[46svh] xl:inset-x-auto xl:inset-y-0 xl:end-[28%] xl:top-auto xl:h-full xl:w-[40%]"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[36svh] min-h-[250px] sm:h-[42svh] xl:inset-x-auto xl:inset-y-0 xl:end-[28%] xl:top-auto xl:h-full xl:w-[40%]"
         >
           {phone ? (
             <div className="absolute inset-y-0 end-0 w-[64%] sm:w-[58%]">
@@ -270,7 +270,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <div className="shell relative z-10 flex w-full flex-col pb-6 pt-[calc(42svh+1.25rem)] sm:pt-[calc(46svh+0.75rem)] xl:min-h-[100svh] xl:justify-center xl:pb-28 xl:pt-32">
+        <div className="shell relative z-10 flex w-full flex-col pb-6 pt-[calc(36svh+0.75rem)] sm:pt-[calc(42svh+0.5rem)] xl:min-h-[100svh] xl:justify-center xl:pb-28 xl:pt-32">
           <div className="xl:w-[46%] 2xl:w-[44%]">
             <div data-hero-fade style={{ ["--d" as string]: "0.05s" }} className="flex flex-wrap items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
