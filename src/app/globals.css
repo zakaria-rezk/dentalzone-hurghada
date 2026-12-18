@@ -420,25 +420,7 @@ button {
 .panel-wash {
   background: linear-gradient(180deg, #ffffff 0%, #f7f2ea 45%, #ffffff 100%);
 }
-[data-theme="dark"] .service-hero-wash {
-  background: radial-gradient(90% 80% at 88% -10%, #fbf2e6 0%, #f3ede3 55%, #f3ede3 100%);
-}
-[data-theme="dark"] .service-hero-wash {
-  background: radial-gradient(90% 80% at 88% -10%, #0e2639 0%, #0a1d2e 55%, #0a1d2e 100%);
-}
-.doctor-card-wash {
-  background: radial-gradient(75% 60% at 50% 18%, #efe6d8 0%, #e9e1d4 62%, #e2d9c9 100%);
-}
-[data-theme="dark"] .doctor-card-wash {
-  background: radial-gradient(75% 60% at 50% 18%, #123049 0%, #0c1d2c 62%, #0a1a29 100%);
-}
-.service-card-wash {
-  background: radial-gradient(circle at 40% 25%, #efe6d8 0%, #e9e1d4 62%, #e2d9c9 100%);
-}
-[data-theme="dark"] .service-card-wash {
-  background: radial-gradient(circle at 40% 25%, #123049 0%, #0b2033 62%, #081a2b 100%);
-}
-.panel-wash {
+[data-theme="dark"] .panel-wash {
   background: linear-gradient(180deg, #071726 0%, #0a1f31 45%, #071726 100%);
 }
 [data-theme="dark"] .map-art {
