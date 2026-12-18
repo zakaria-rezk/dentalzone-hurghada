@@ -103,7 +103,7 @@ export default function SmileCheck({ lang, base }: { lang: Lang; base: string })
           </div>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-[2px] border border-line bg-surface">
+        <div className="mt-10 max-w-[52rem] overflow-hidden rounded-[2px] border border-line bg-surface">
           <div className="h-[2px] w-full bg-ink/10" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done ? total : step} aria-label={t(smileCheckCopy.eyebrow, lang)}>
             <div
               className="h-full bg-ember-500 transition-[width] duration-500 ease-out motion-reduce:transition-none"
