@@ -215,19 +215,26 @@ export function SocialBand({ lang }: { lang: Lang }) {
                 rel="noopener noreferrer"
                 data-reveal
                 data-delay={i * 0.06}
-                className="group flex flex-col rounded-2xl border border-line/80 bg-surface p-4 transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_14px_34px_-24px_rgba(3,38,78,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain active:translate-y-0"
+                className="group flex flex-row items-center gap-1 rounded-2xl border border-line/80 bg-surface p-3.5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-4 transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_14px_34px_-24px_rgba(3,38,78,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain active:translate-y-0"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex items-start gap-3.5 sm:justify-between sm:gap-0">
                   <BrandMark id={s.id} />
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink/35 transition-colors duration-300 group-hover:border-ember-500/60 group-hover:text-ember-500">
+                  <div className="min-w-0 flex-1 sm:hidden">
+                    <div className="text-[15px] font-semibold text-ink">{s.name}</div>
+                    <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">{t(s.note, lang)}</p>
+                    <div dir="ltr" className="mt-1.5 truncate text-[11px] font-medium text-ink/60">
+                      {s.handle}
+                    </div>
+                  </div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink/35 transition-colors duration-300 group-hover:border-ember-500/60 group-hover:text-ember-500">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
-                <div className="mt-4">
+                <div className="mt-4 hidden sm:block">
                   <div className="text-[15px] font-semibold text-ink">{s.name}</div>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(s.note, lang)}</p>
                 </div>
-                <div className="mt-auto pt-4">
+                <div className="mt-auto hidden pt-4 sm:block">
                   <div className="border-t border-line/70 pt-3">
                     <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink/35">
                       {t(socialBand.visit, lang)}

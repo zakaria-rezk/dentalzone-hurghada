@@ -84,7 +84,7 @@ export default function Nav({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding,border-color] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding,border-color,opacity] duration-300 ${open ? "pointer-events-none opacity-0" : ""} ${
           scrolled
             ? "border-b border-line/70 bg-porcelain/92 py-2 backdrop-blur-xl shadow-[0_1px_24px_-12px_rgba(3,38,78,0.18)]"
             : "border-b border-transparent bg-transparent py-3.5 lg:py-5"
