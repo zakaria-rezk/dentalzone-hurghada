@@ -372,3 +372,22 @@ button {
 .bg-navy-900\/10 {
   background-color: color-mix(in srgb, var(--color-ink) 10%, transparent) !important;
 }
+
+
+/* Navy-tinted borders and fills are invisible on a navy page: give them the ink tint */
+.border-navy-800\/10,
+.border-navy-800\/15,
+.border-navy-800\/20,
+.border-navy-900\/5,
+.border-navy-950\/10 {
+  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent) !important;
+}
+.bg-navy-800\/5,
+.bg-navy-900\/5,
+.bg-navy-950\/5 {
+  background-color: color-mix(in srgb, var(--color-ink) 6%, transparent) !important;
+}
+/* the deep ember is the light-theme accent; on navy it needs the brighter step */
+.text-ember-600 {
+  color: var(--color-ember-400);
+}
