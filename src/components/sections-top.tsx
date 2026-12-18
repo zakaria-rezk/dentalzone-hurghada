@@ -57,7 +57,7 @@ export function About({ lang }: { lang: Lang }) {
   return (
     <section id="about" className="relative overflow-hidden bg-porcelain py-20 lg:py-28">
       <div className="shell grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-10">
+        <div className="mx-auto w-full max-w-[56rem]">
           <div data-reveal className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
             <span className="type-eyebrow text-ink/50">{t(about.eyebrow, lang)}</span>
