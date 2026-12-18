@@ -5,7 +5,7 @@ import { t, ta, type Lang } from "@/lib/types";
 
 export function Technology({ lang }: { lang: Lang }) {
   return (
-    <section id="technology" className="relative overflow-hidden bg-surface py-20 lg:py-28">
+    <section id="technology" className="relative overflow-hidden bg-surface py-14 lg:py-20">
       <div aria-hidden className="panel-wash absolute inset-0" />
       <div
         aria-hidden
