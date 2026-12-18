@@ -6,11 +6,7 @@ import { t, ta, type Lang } from "@/lib/types";
 export function Technology({ lang }: { lang: Lang }) {
   return (
     <section id="technology" className="relative overflow-hidden bg-surface py-20 lg:py-28">
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg,#ffffff 0%,#f7f2ea 45%,#ffffff 100%)" }}
-      />
+      <div aria-hidden className="panel-wash absolute inset-0" />
       <div
         aria-hidden
         className="absolute inset-0 opacity-60"

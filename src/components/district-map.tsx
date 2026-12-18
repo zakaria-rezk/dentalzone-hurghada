@@ -84,7 +84,7 @@ export default function DistrictMap({ lang }: Props) {
     <div ref={host} className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
       <div className="lg:col-span-7">
         <div className="relative overflow-hidden rounded-[3px] border border-navy-800/10 bg-porcelain shadow-[0_40px_90px_-70px_rgba(3,38,78,0.75)]">
-          <svg viewBox="0 0 600 800" className="h-auto w-full lg:h-[600px]" role="img" aria-label={t(map.mapAlt, lang)}>
+          <svg viewBox="0 0 600 800" className="map-art h-auto w-full lg:h-[600px]" role="img" aria-label={t(map.mapAlt, lang)}>
             <defs>
               <linearGradient id="dm-sky" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#E9DCC6" />

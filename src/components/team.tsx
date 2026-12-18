@@ -35,7 +35,7 @@ export default function Team({ lang, base }: { lang: Lang; base: string }) {
                   alt={t(doc.name, lang)}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                  className="team-photo object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent opacity-80" />
                 <span className="absolute start-4 top-4 tabular text-[11px] font-semibold text-white/70">

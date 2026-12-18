@@ -360,3 +360,25 @@ button {
 [data-theme="dark"] .still-light {
   display: none !important;
 }
+
+
+/* Dark theme: surfaces that were painted light in light mode */
+.review-wash {
+  background: radial-gradient(90% 90% at 20% 0%, #ffffff 0%, #f3ede3 60%, #f3ede3 100%);
+}
+[data-theme="dark"] .review-wash {
+  background: radial-gradient(90% 90% at 20% 0%, #0c2133 0%, #08192a 60%, #08192a 100%);
+}
+.panel-wash {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f2ea 45%, #ffffff 100%);
+}
+[data-theme="dark"] .panel-wash {
+  background: linear-gradient(180deg, #071726 0%, #0a1f31 45%, #071726 100%);
+}
+[data-theme="dark"] .map-art {
+  filter: invert(1) hue-rotate(180deg) brightness(0.94) saturate(0.8);
+}
+[data-theme="dark"] .team-photo {
+  -webkit-mask-image: radial-gradient(78% 72% at 50% 38%, #000 34%, rgba(0,0,0,0.55) 68%, transparent 100%);
+  mask-image: radial-gradient(78% 72% at 50% 38%, #000 34%, rgba(0,0,0,0.55) 68%, transparent 100%);
+}

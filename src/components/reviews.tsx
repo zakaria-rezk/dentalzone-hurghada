@@ -18,11 +18,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
 
   return (
     <section id="reviews" className="relative overflow-hidden bg-porcelain-2/70 py-20 lg:py-28">
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: "radial-gradient(90% 90% at 20% 0%, #ffffff 0%, #f3ede3 60%, #f3ede3 100%)" }}
-      />
+      <div aria-hidden className="review-wash absolute inset-0" />
       <div className="shell relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
