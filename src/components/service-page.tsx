@@ -32,11 +32,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
       <Nav lang={lang} base={base} switcher={switcher} />
       <main>
         <section className="relative overflow-hidden border-b border-line/60 bg-porcelain pb-14 pt-28 lg:pb-20 lg:pt-36">
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{ background: "radial-gradient(90% 80% at 88% -10%, #0e2639 0%, #0a1d2e 55%, #0a1d2e 100%)" }}
-          />
+          <div aria-hidden className="service-hero-wash absolute inset-0" />
           <div className="shell relative">
             <Link
               href={`${base}#services`}
@@ -107,7 +103,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
 
             <div className="mt-12 grid overflow-hidden rounded-[2px] border border-line bg-surface sm:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-porcelain-2 sm:aspect-auto">
-                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_18%,#123049_0%,#0c1d2c_62%,#0a1a29_100%)]" />
+                <div aria-hidden className="doctor-card-wash absolute inset-0" />
                 <Image
                   src="/media/doctors/dr-1-alpha.webp"
                   alt={t(servicesSection.pageDoctor, lang)}

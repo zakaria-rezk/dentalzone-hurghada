@@ -159,7 +159,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
           <div className="hidden lg:col-span-6 lg:block xl:col-span-7">
             <div className="lg:sticky lg:top-28">
               <div key={current.slug} className="animate-[fadeUp_.5s_ease-out]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-line bg-[radial-gradient(circle_at_40%_25%,#123049_0%,#0b2033_62%,#081a2b_100%)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-line service-card-wash">
                   <Image
                     src={doctor.image}
                     alt={t(doctor.name, lang)}
