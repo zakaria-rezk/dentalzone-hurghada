@@ -264,7 +264,7 @@
 
 /* ---- hero entrance (CSS driven: deterministic, no timeline races) ---- */
 [data-hero-line] { transform: translateY(116%); }
-[data-hero-fade] { opacity: 0; transform: translateY(14px); }
+[data-hero-fade] { transform: translateY(14px); }
 [data-hero-stage] { opacity: 0; transform: scale(1.04); }
 .hero-in [data-hero-line] {
   transform: none;
@@ -272,9 +272,8 @@
   transition-delay: var(--d, 0s);
 }
 .hero-in [data-hero-fade] {
-  opacity: 1;
   transform: none;
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--d, 0s);
 }
 .hero-in [data-hero-stage] {
