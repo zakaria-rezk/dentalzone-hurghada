@@ -112,7 +112,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
                   alt={t(servicesSection.pageDoctor, lang)}
                   fill
                   sizes="(max-width: 640px) 100vw, 240px"
-                  className="object-cover object-[50%_15%]"
+                  className="team-photo object-cover object-[50%_15%]"
                 />
               </div>
               <div className="flex flex-col justify-center gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
