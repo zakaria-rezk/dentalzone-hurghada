@@ -133,7 +133,7 @@ export default function ServicesRun({ lang, base }: Props) {
       </div>
 
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 end-0 w-14 bg-gradient-to-l from-porcelain to-transparent sm:w-24" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-porcelain to-transparent sm:w-24" />
 
       <div className="shell mt-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
         <div className="flex w-full flex-1 items-center gap-1" role="tablist" aria-label={t(servicesSection.title, lang)}>
