@@ -10,7 +10,7 @@ export const metadata: Metadata = homeMeta("de");
 export default function DeLayout({ children }: { children: React.ReactNode }) {
   const lang: Lang = "de";
   return (
-    <html lang={lang} dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
+    <html suppressHydrationWarning lang={lang} dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
       <head>
         <ThemeScript />
       </head>

@@ -10,7 +10,7 @@ export const metadata: Metadata = homeMeta("ru");
 export default function RuLayout({ children }: { children: React.ReactNode }) {
   const lang: Lang = "ru";
   return (
-    <html lang={lang} dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
+    <html suppressHydrationWarning lang={lang} dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
       <head>
         <ThemeScript />
       </head>

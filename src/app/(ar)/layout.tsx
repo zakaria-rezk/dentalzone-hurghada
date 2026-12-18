@@ -8,7 +8,7 @@ export const metadata: Metadata = homeMeta("ar");
 
 export default function ArLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
+    <html suppressHydrationWarning lang="ar" dir="rtl" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
       <head>
         <ThemeScript />
       </head>

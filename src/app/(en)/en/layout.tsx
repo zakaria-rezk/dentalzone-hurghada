@@ -8,7 +8,7 @@ export const metadata: Metadata = homeMeta("en");
 
 export default function EnLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
+    <html suppressHydrationWarning lang="en" dir="ltr" className={`${cairo.variable} ${jakarta.variable} ${instrument.variable}`}>
       <head>
         <ThemeScript />
       </head>
