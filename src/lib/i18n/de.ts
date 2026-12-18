@@ -468,4 +468,5 @@ export const de: Record<string, string> = {
   "replaces a missing tooth": "ersetzt einen fehlenden Zahn",
   "closes a gap or straightens crowding": "schließt eine Lücke oder richtet Enge aus",
   "a clean and a gum check": "Reinigung und Zahnfleischcheck",
+  "It has been a while since your last visit, so a check-up and a clean is where we would normally start.": "Es ist eine Weile her seit Ihrem letzten Besuch, daher beginnen wir üblicherweise mit Untersuchung und Reinigung.",
 };

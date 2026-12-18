@@ -176,9 +176,9 @@ const priority = [
   "root-canal-treatment",
   "dental-implants",
   "orthodontics",
+  "cleaning-gum-care",
   "teeth-whitening",
   "cosmetic-smile-makeover",
-  "cleaning-gum-care",
   "composite-veneers",
   "zirconia-crowns",
 ];
@@ -216,6 +216,11 @@ export const leadReason: Record<string, L> = {
     ar: "التركيبات هي الحل عندما يكون السن نفسه ضعيفًا أو مكسورًا.",
     en: "A crown is what helps when the tooth itself is weakened or broken.",
   },
+};
+
+export const dueReason: L = {
+  ar: "مر وقت طويل على آخر زيارة، والفحص الدوري مع التنظيف هو ما نبدأ به عادةً في هذه الحالة.",
+  en: "It has been a while since your last visit, so a check-up and a clean is where we would normally start.",
 };
 
 export const cleanReason: L = {
@@ -276,9 +281,16 @@ export function resultFor(answers: Record<string, string>): SmileResult {
     return { lead: "cleaning-gum-care", reason: cleanReason, secondary: [] };
   }
   const lead = ranked[0][0];
+  const gumAnswer = answers.gums;
+  const reason =
+    lead === "cleaning-gum-care"
+      ? gumAnswer === "bleed" || gumAnswer === "sometimes"
+        ? leadReason["cleaning-gum-care"]
+        : dueReason
+      : leadReason[lead];
   return {
     lead,
-    reason: leadReason[lead],
+    reason,
     secondary: ranked.slice(1, 3).map(([slug]) => slug),
   };
 }

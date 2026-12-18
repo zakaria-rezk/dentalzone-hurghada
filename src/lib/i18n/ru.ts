@@ -529,4 +529,5 @@ export const ru: Record<string, string> = {
   "replaces a missing tooth": "заменяет отсутствующий зуб",
   "closes a gap or straightens crowding": "закрывает промежуток или выравнивает скученность",
   "a clean and a gum check": "чистка и проверка дёсен",
+  "It has been a while since your last visit, so a check-up and a clean is where we would normally start.": "Прошло много времени с последнего визита, поэтому мы обычно начинаем с осмотра и чистки.",
 };
