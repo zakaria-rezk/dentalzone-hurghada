@@ -255,16 +255,7 @@ export default function Hero({ lang }: { lang: Lang }) {
               className="still-dark object-contain transition-opacity duration-500"
               style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
             />
-            <Image
-              src={phone ? "/media/tooth-static-m.webp" : "/media/tooth-static-d.webp"}
-              alt=""
-              fill
-              priority
-              unoptimized
-              sizes={phone ? "100vw" : "40vw"}
-              className="still-light object-contain transition-opacity duration-500"
-              style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
-            />
+
 
             {mode === "live" ? (
               <CanvasBoundary>
