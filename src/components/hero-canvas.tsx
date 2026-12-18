@@ -6,7 +6,6 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { heroScroll } from "@/lib/hero-scroll";
-import ToothSection, { CUT_Y } from "./tooth-section";
 
 const reduced = () =>
   typeof window !== "undefined" &&
@@ -296,11 +295,6 @@ function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; 
     return t;
   }, []);
 
-  /** The section is cut once, perpendicular to the scan's long axis, and never moves. */
-  const [cut, setCut] = useState(CUT_Y);
-  const localPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), -cut), [cut]);
-  const clipPlane = useMemo(() => new THREE.Plane(), []);
-
   const ceramic = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
@@ -355,7 +349,6 @@ function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; 
 
   /** A sculpted molar, authored elsewhere and loaded as a real mesh. Falls back to the lathe form until it arrives. */
   const [model, setModel] = useState<THREE.Object3D | null>(null);
-  const [xform, setXform] = useState<{ s: number; p: [number, number, number] } | null>(null);
   useEffect(() => {
     let alive = true;
     new GLTFLoader().load("/media/tooth.glb", (gltf) => {
@@ -368,9 +361,9 @@ function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; 
       box.getCenter(centre);
       root.position.sub(centre);
       root.scale.setScalar(1.62 / Math.max(size3.x, size3.y, size3.z));
-      root.rotation.set(0, 0, 0);
-      const s3 = 1.62 / Math.max(size3.x, size3.y, size3.z);
-      setXform({ s: s3, p: [-centre.x * s3, -centre.y * s3 - 0.04, -centre.z * s3] });
+      root.rotation.set(0.62, 0.3, 0.08);
+      root.position.y -= 0.04;
+      root.position.x += 0.14;
       root.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
@@ -382,9 +375,7 @@ function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; 
         // Keep the scan's own colour, normal and roughness maps: that is where the grooves and cusp ridges live.
         // The scan ships a sectioned-pulp base colour; keep the enamel tone and take the surface relief instead.
         const enamel = new THREE.MeshPhysicalMaterial({
-          clippingPlanes: [clipPlane],
-          clipShadows: true,
-          color: new THREE.Color(plain ? "#fdf6ea" : "#f7eedd"),
+          color: new THREE.Color(plain ? "#fffaf3" : "#fff5e4"),
           normalMap: src.normalMap ?? null,
           normalScale: new THREE.Vector2(2.2, 2.2),
           roughness: 0.34,
@@ -405,17 +396,9 @@ function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; 
     return () => {
       alive = false;
     };
-  }, [ceramic, clipPlane]);
-
-  useEffect(() => {
-    ceramic.clippingPlanes = [clipPlane];
-    ceramic.clipShadows = true;
-  }, [ceramic, clipPlane]);
+  }, [ceramic]);
 
   const { size } = useThree();
-  const UP = useMemo(() => new THREE.Vector3(0, 1, 0), []);
-  const aim = useMemo(() => new THREE.Vector3(), []);
-  const tmpQ = useMemo(() => new THREE.Quaternion(), []);
   const compact = size.width < 520;
   const baseScale = compact ? 1.12 : 1.02;
   const baseX = compact ? -side * 1.02 : side * 0.42;
@@ -429,48 +412,32 @@ function Enamel({ side, plain, focus, crown }: { side: 1 | -1; plain?: boolean; 
     const py = heroScroll.pointerY;
 
     const idle = reduced() ? 0 : 1;
-    if (model) {
-      clipPlane.copy(localPlane).applyMatrix4(model.matrixWorld);
-      focus.current.set(0, cut, 0).applyMatrix4(model.matrixWorld);
-    }
-    // the tooth's own axis (local +y) turns to meet the viewer as the flight comes in
-    const k = THREE.MathUtils.smoothstep(p, 0.08, 0.48);
-    const sway = Math.sin(t * 0.34) * 0.1 * idle;
-    aim
-      .set(
-        THREE.MathUtils.lerp(0.34 + px * 0.1 + sway, 0.3, k),
-        THREE.MathUtils.lerp(0.86 - py * 0.08, 0.6, k),
-        THREE.MathUtils.lerp(-0.38, -0.75, k),
-      )
-      .normalize();
-    tmpQ.setFromUnitVectors(UP, aim);
-    g.quaternion.slerp(tmpQ, 0.1);
-    // phones: sit beside the portrait at rest, drift toward centre as the section opens and grows
+    // idle: a slow turn plus a float, big enough to read under a thumb
+    g.rotation.y = Math.PI + 0.34 + Math.sin(t * 0.4) * 0.46 * idle + p * 0.78 + px * 0.34;
+    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -0.2 - py * 0.16 + p * 0.5 + Math.sin(t * 0.31) * 0.05 * idle, 0.06);
+    // phones: sit beside the portrait at rest, drift toward centre as the flight comes in
     const m = Math.min(1, p * 1.6);
-    const tx = compact ? THREE.MathUtils.lerp(side * 0.48, side * 0.02, m) : baseX;
-    const ty = compact ? THREE.MathUtils.lerp(0.75, 0, m) : 0.02 + p * 0.34;
+    const tx = compact ? THREE.MathUtils.lerp(-side * 0.2, -side * 0.04, m) : baseX;
+    const ty = compact ? THREE.MathUtils.lerp(1.12, 0.05, m) : 0.02 + p * 0.34;
     g.position.x = THREE.MathUtils.lerp(g.position.x, tx + px * 0.2, 0.05);
     g.position.y = THREE.MathUtils.lerp(
       g.position.y,
       ty - py * 0.09 + Math.sin(t * 0.85) * 0.07 * idle,
       0.06,
     );
-    const s = compact ? THREE.MathUtils.lerp(0.75, 1.18, m) : baseScale * (1 + p * 0.14);
+    const s = compact ? THREE.MathUtils.lerp(0.48, 0.92, m) : baseScale * (1 + p * 0.14);
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, s, 0.08));
 
     if (form.current && !reduced()) form.current.rotation.z = 0.16 + Math.sin(t * 0.34) * 0.05;
-    crown.current.copy(g.position).addScaledVector(aim, 0.32 * g.scale.x);
+    // the flight camera follows the form wherever it sits
+    focus.current.copy(g.position);
+    crown.current.copy(g.position);
   });
 
   return (
     <group ref={group} position={[baseX, 0.02, 0]} scale={baseScale}>
       <group ref={form} rotation={[0, 0, 0.16]} scale={[1, 1, 0.74]}>
-        {model && xform ? (
-          <group scale={xform.s} position={xform.p}>
-            <primitive object={model} />
-            <ToothSection cut={cut} />
-          </group>
-        ) : null}
+        {model ? <primitive object={model} /> : null}
         {!model && !plain && <mesh geometry={core} material={dentine} scale={[0.86, 0.9, 0.86]} position={[0, -0.015, 0]} />}
         {!model && <mesh geometry={geometry} material={ceramic} />}
         {!model && cusps.map((pos, i) => (
