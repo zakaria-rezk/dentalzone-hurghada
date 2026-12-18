@@ -142,7 +142,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
                 alt={t(service.imageCaption, lang)}
                 fill
                 sizes="(max-width: 1024px) 100vw, 90vw"
-                className="object-cover"
+                className="object-cover object-bottom"
               />
             </div>
 
