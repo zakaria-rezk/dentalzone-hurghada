@@ -58,7 +58,7 @@ export default function Videos({ lang }: { lang: Lang }) {
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-[2px] bg-navy-950">
-              <div className="relative aspect-[4/5] w-full sm:aspect-[16/11]">
+              <div className="relative aspect-[4/3] w-full sm:aspect-[16/11]">
                 {playing ? (
                   <video
                     key={active.id}
@@ -89,14 +89,14 @@ export default function Videos({ lang }: { lang: Lang }) {
                         <Play className="ms-0.5 h-6 w-6 fill-current" />
                       </span>
                     </button>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-porcelain/95 p-4 backdrop-blur-sm sm:bg-transparent sm:p-6 sm:backdrop-blur-none">
                       <span className="rounded-full bg-ember-500/90 px-2.5 py-1 text-[10px] font-medium text-white">
                         {t(active.badge, lang)}
                       </span>
-                      <h3 className="mt-3 max-w-[32rem] text-[15px] font-semibold leading-snug text-white sm:text-[17px]">
+                      <h3 className="mt-3 max-w-[32rem] text-[14.5px] font-semibold leading-snug text-ink sm:text-[17px] sm:text-white">
                         {t(active.title, lang)}
                       </h3>
-                      <p className="mt-2 max-w-[34rem] text-[12px] leading-relaxed text-white/65">
+                      <p className="mt-2 max-w-[34rem] text-[12px] leading-relaxed text-ink/60 sm:text-white/65">
                         {t(active.desc, lang)}
                       </p>
                     </div>
@@ -125,7 +125,7 @@ export default function Videos({ lang }: { lang: Lang }) {
                   }}
                   data-reveal
                   data-delay={i * 0.05}
-                  className={`group flex items-center gap-4 rounded-[2px] border p-2 text-start transition-colors ${
+                  className={`group flex items-center gap-3 rounded-[2px] border p-2.5 text-start transition-colors ${
                     v.id === active.id
                       ? "border-ember-500/50 bg-surface"
                       : "border-navy-800/10 bg-surface/40 hover:border-navy-800/25 hover:bg-surface/70"
