@@ -112,7 +112,7 @@ export const services = [
         "Natural translucency matching adjacent enamel"
       ]
     },
-    "image": "/media/doctors/dr-1-cut.webp",
+    "image": "/media/cases/case-3-after.jpg",
     "imageCaption": {
       "ar": "إشراف د. مكاريوس حشمت",
       "en": "Supervised by Dr. Makarious Heshmat"
@@ -261,7 +261,7 @@ export const services = [
         "Enhances chewing efficiency and protects jaw joints"
       ]
     },
-    "image": "/media/doctors/dr-2-cut.webp",
+    "image": "/media/cases/case-1-after.jpg",
     "imageCaption": {
       "ar": "د. وديع حشمت",
       "en": "Dr. Wadih Heshmat"
@@ -301,7 +301,7 @@ export const services = [
         "Experience treating eligible cases under general anesthesia"
       ]
     },
-    "image": "/media/doctors/dr-3-cut.webp",
+    "image": "/media/cases/case-4-after.jpg",
     "imageCaption": {
       "ar": "د. بيتر أشرف",
       "en": "Dr. Peter Ashraf"
@@ -339,7 +339,7 @@ export const services = [
         "Clear post-care recovery protocols for smooth healing"
       ]
     },
-    "image": "/media/doctors/dr-1-cut.webp",
+    "image": "/media/cases/case-6-after.jpg",
     "imageCaption": {
       "ar": "إشراف د. مكاريوس حشمت",
       "en": "Supervised by Dr. Makarious Heshmat"

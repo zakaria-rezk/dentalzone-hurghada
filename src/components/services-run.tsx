@@ -79,12 +79,13 @@ export default function ServicesRun({ lang, base }: Props) {
           </div>
           <h2 className="mt-2 type-h2 text-ink">{t(servicesSection.title, lang)}</h2>
         </div>
-        <div className="flex shrink-0 items-baseline gap-1.5 text-[12px] tabular-nums" dir="ltr">
+        <div className="hidden shrink-0 items-baseline gap-1.5 text-[12px] tabular-nums sm:flex" dir="ltr">
           <span className="text-ink">{String(active + 1).padStart(2, "0")}</span>
           <span className="text-ink/35">/ {String(services.length).padStart(2, "0")}</span>
         </div>
       </div>
 
+      <div className="relative">
       <div
         ref={scroller}
         dir="ltr"
@@ -129,6 +130,9 @@ export default function ServicesRun({ lang, base }: Props) {
           ))}
         </div>
       </div>
+
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 end-0 w-14 bg-gradient-to-l from-porcelain to-transparent sm:w-24" />
 
       <div className="shell mt-5 flex items-center gap-3">
         <div className="flex flex-1 items-center gap-1" role="tablist" aria-label={t(servicesSection.title, lang)}>
