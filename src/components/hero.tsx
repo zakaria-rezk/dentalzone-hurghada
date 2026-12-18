@@ -97,7 +97,7 @@ export default function Hero({ lang }: { lang: Lang }) {
   const [modelLoaded, setModelLoaded] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 1279px)");
     const sync = () => setPhone(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -207,7 +207,7 @@ export default function Hero({ lang }: { lang: Lang }) {
     <section id="top" className={`relative isolate overflow-hidden bg-porcelain ${ready ? "hero-in" : ""}`}>
       <div className="relative flex min-h-[100svh] flex-col">
         {/* the doctor: original photograph as a column, bleeding off the page edge */}
-        <div className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] lg:block">
+        <div className="pointer-events-none absolute inset-y-0 end-0 hidden w-[28%] xl:block">
           <Image
             src="/media/doctors/dr-1-alpha.webp"
             alt={t(hero.portraitName, lang)}
@@ -225,10 +225,10 @@ export default function Hero({ lang }: { lang: Lang }) {
         <div
           ref={stage}
           data-hero-stage
-          className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[42svh] min-h-[270px] lg:inset-x-auto lg:inset-y-0 lg:end-[28%] lg:top-auto lg:h-full lg:w-[40%]"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[42svh] min-h-[270px] sm:h-[46svh] xl:inset-x-auto xl:inset-y-0 xl:end-[28%] xl:top-auto xl:h-full xl:w-[40%]"
         >
           {phone ? (
-            <div className="absolute inset-y-0 end-0 w-[64%]">
+            <div className="absolute inset-y-0 end-0 w-[64%] sm:w-[58%]">
               <Image
                 src="/media/doctors/dr-1-alpha.webp"
                 alt=""
@@ -258,6 +258,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 <HeroCanvas
                   side={lang === "ar" ? -1 : 1}
                   transparent={phone}
+                  stacked={phone}
                   active={active}
                   dpr={captureDpr || (phone ? 1.4 : 1.5)}
                   onReady={() => setToothReady(true)}
@@ -268,8 +269,8 @@ export default function Hero({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <div className="shell relative z-10 flex w-full flex-col pb-6 pt-[calc(42svh+2.75rem)] sm:pt-[calc(42svh+1.25rem)] lg:min-h-[100svh] lg:justify-center lg:pb-28 lg:pt-32">
-          <div className="lg:w-[46%] xl:w-[44%]">
+        <div className="shell relative z-10 flex w-full flex-col pb-6 pt-[calc(42svh+2.75rem)] sm:pt-[calc(46svh+1.25rem)] xl:min-h-[100svh] xl:justify-center xl:pb-28 xl:pt-32">
+          <div className="xl:w-[46%] 2xl:w-[44%]">
             <div data-hero-fade style={{ ["--d" as string]: "0.05s" }} className="flex flex-wrap items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
               <span className="type-eyebrow text-ink/45">{t(hero.eyebrow, lang)}</span>
@@ -308,9 +309,9 @@ export default function Hero({ lang }: { lang: Lang }) {
             <div
               data-hero-fade
               style={{ ["--d" as string]: "0.56s" }}
-              className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line/90 pt-3 sm:mt-9 sm:pt-4 lg:w-[104%]"
+              className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line/90 pt-3 sm:mt-9 sm:pt-4 xl:w-[104%]"
             >
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-porcelain-2 lg:hidden">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-porcelain-2 xl:hidden">
                 <Image src="/media/doctors/dr-1-alpha.webp" alt={t(hero.portraitName, lang)} fill sizes="40px" className="object-cover object-[50%_18%]" />
               </div>
               <div>
@@ -332,11 +333,11 @@ export default function Hero({ lang }: { lang: Lang }) {
               </span>
             </div>
 
-            <p className="mt-4 text-[11px] leading-relaxed text-ink/40 lg:hidden">{t(site.address, lang)}</p>
+            <p className="mt-4 text-[11px] leading-relaxed text-ink/40 xl:hidden">{t(site.address, lang)}</p>
           </div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 z-10 hidden border-t border-line/80 bg-porcelain/85 backdrop-blur-sm lg:block">
+        <div className="absolute inset-x-0 bottom-0 z-10 hidden border-t border-line/80 bg-porcelain/85 backdrop-blur-sm xl:block">
           <div className="shell flex items-center justify-between py-3 text-[11px] text-ink/45">
             <span className="truncate">{t(site.address, lang)}</span>
             <span className="shrink-0 ps-6">

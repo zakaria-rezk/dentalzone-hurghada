@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, Globe2, Layers, ShieldCheck, Sparkles, Stethoscope } from "lucide-react";
 import { about, philosophy, pillars, site, socialBand } from "@/lib/site";
 import { t, type Lang } from "@/lib/types";
+import { BrandMark } from "./social-icons";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   implant: Stethoscope,
@@ -195,21 +196,21 @@ export function Philosophy({ lang }: { lang: Lang }) {
 export function SocialBand({ lang }: { lang: Lang }) {
   return (
     <section className="border-b border-line/70 bg-porcelain-2/60">
-      <div className="shell grid gap-8 py-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="shell grid gap-8 py-14 lg:grid-cols-12 lg:items-center lg:gap-14">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
             <span className="type-eyebrow text-ink/50">{t(socialBand.eyebrow, lang)}</span>
           </div>
-          <h2 className="mt-3 text-[1.15rem] font-semibold text-ink">
+          <h2 className="mt-3 text-[1.35rem] font-semibold leading-snug text-ink sm:text-[1.55rem]">
             {t(socialBand.title, lang)}
           </h2>
-          <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted">
+          <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-muted">
             {t(socialBand.quote, lang)}
           </p>
         </div>
         <div className="lg:col-span-7">
-          <div className="grid gap-px overflow-hidden rounded-[2px] bg-line/70 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-3">
             {site.socials.map((s, i) => (
               <a
                 key={s.id}
@@ -218,17 +219,27 @@ export function SocialBand({ lang }: { lang: Lang }) {
                 rel="noopener noreferrer"
                 data-reveal
                 data-delay={i * 0.06}
-                className="group flex flex-col justify-between gap-6 bg-porcelain p-5 transition-colors hover:bg-surface"
+                className="group flex flex-col rounded-2xl border border-line/80 bg-surface p-4 transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_14px_34px_-24px_rgba(3,38,78,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain active:translate-y-0"
               >
                 <div className="flex items-start justify-between">
-                  <span className="text-[13px] font-semibold text-ink">{s.name}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-ink/30 transition-colors group-hover:text-ember-500" />
+                  <BrandMark id={s.id} />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink/35 transition-colors duration-300 group-hover:border-ember-500/60 group-hover:text-ember-500">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </div>
-                <div>
-                  <div className="truncate text-[11.5px] text-ink/60" dir="ltr">
-                    {s.handle}
+                <div className="mt-4">
+                  <div className="text-[15px] font-semibold text-ink">{s.name}</div>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(s.note, lang)}</p>
+                </div>
+                <div className="mt-auto pt-4">
+                  <div className="border-t border-line/70 pt-3">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink/35">
+                      {t(socialBand.visit, lang)}
+                    </span>
+                    <div dir="ltr" className="mt-1 break-words text-[11px] font-medium text-ink/60">
+                      {s.handle}
+                    </div>
                   </div>
-                  <div className="mt-1 text-[11px] text-muted/80">{t(s.note, lang)}</div>
                 </div>
               </a>
             ))}

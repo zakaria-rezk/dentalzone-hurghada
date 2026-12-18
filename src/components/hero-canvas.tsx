@@ -94,11 +94,13 @@ function ContactShadow() {
 function Enamel({
   side,
   plain,
+  stacked,
   onReady,
   onModel,
 }: {
   side: 1 | -1;
   plain?: boolean;
+  stacked?: boolean;
   onReady?: () => void;
   onModel?: () => void;
 }) {
@@ -158,9 +160,12 @@ function Enamel({
   }, [plain]);
 
   const { size } = useThree();
-  const compact = size.width < 520;
+  const compact = stacked;
   const baseScale = compact ? 1.0 : 1.02;
-  const baseX = compact ? -side * 0.5 : side * 0.42;
+  // stacked: the tooth keeps the portrait company at any band width, instead of drifting into dead space
+  const aspect = size.width / Math.max(1, size.height);
+  const stackX = size.width < 520 ? 0.5 : 0.5 + 0.62 * (aspect - 1.1);
+  const baseX = compact ? -side * stackX : side * 0.42;
 
   useFrame((state) => {
     const g = group.current;
@@ -210,6 +215,7 @@ export default function HeroCanvas({
   tint = "#faf7f2",
   side = 1,
   transparent = false,
+  stacked = false,
   active = true,
   dpr = 1.5,
   onReady,
@@ -218,6 +224,7 @@ export default function HeroCanvas({
   tint?: string;
   side?: 1 | -1;
   transparent?: boolean;
+  stacked?: boolean;
   active?: boolean;
   dpr?: number;
   onReady?: () => void;
@@ -251,7 +258,7 @@ export default function HeroCanvas({
       <pointLight position={[-1.6, -1.9, 2.2]} intensity={9} color="#ffa95e" />
       <pointLight position={[1.9, 1.4, -1.6]} intensity={5} color="#ffd9b0" />
       {transparent ? null : <ContactShadow />}
-      <Enamel side={side} plain={transparent} onReady={onReady} onModel={onModel} />
+      <Enamel side={side} plain={transparent} stacked={stacked} onReady={onReady} onModel={onModel} />
     </Canvas>
   );
 }
