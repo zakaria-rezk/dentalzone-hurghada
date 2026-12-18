@@ -37,7 +37,8 @@ export default function Team({ lang, base }: { lang: Lang; base: string }) {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="team-photo object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#04101c]/88 via-[#04101c]/30 to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#04101c]/55 to-transparent" />
                 <span className="absolute start-4 top-4 tabular text-[11px] font-semibold text-white/70">
                   0{i + 1}
                 </span>
