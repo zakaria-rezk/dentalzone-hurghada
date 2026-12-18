@@ -214,7 +214,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             fill
             priority
             sizes="30vw"
-            className="object-cover object-[50%_16%] mix-blend-multiply"
+            className="photo-multiply object-cover object-[50%_16%] mix-blend-multiply"
           />
           <div className="absolute inset-y-0 start-0 w-24 bg-gradient-to-r from-porcelain via-porcelain/80 to-transparent rtl:bg-gradient-to-l" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-porcelain via-porcelain/70 to-transparent" />
@@ -235,7 +235,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 fill
                 priority
                 sizes="70vw"
-                className="object-cover object-[50%_0%] mix-blend-multiply"
+                className="photo-multiply object-cover object-[50%_0%] mix-blend-multiply"
               />
               <div className="absolute inset-y-0 start-0 w-24 bg-gradient-to-r from-porcelain via-porcelain/70 to-transparent rtl:bg-gradient-to-l" />
               <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-porcelain to-transparent" />
@@ -251,6 +251,16 @@ export default function Hero({ lang }: { lang: Lang }) {
               unoptimized
               sizes={phone ? "100vw" : "40vw"}
               className="still-light object-contain transition-opacity duration-500"
+              style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
+            />
+            <Image
+              src={phone ? "/media/tooth-static-m-dark.webp" : "/media/tooth-static-d-dark.webp"}
+              alt=""
+              fill
+              priority
+              unoptimized
+              sizes={phone ? "100vw" : "40vw"}
+              className="still-dark hidden object-contain transition-opacity duration-500"
               style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
             />
 

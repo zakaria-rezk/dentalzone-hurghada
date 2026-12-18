@@ -44,13 +44,6 @@
   [data-theme="dark"] .phi-wash {
     background: radial-gradient(90% 120% at 8% 0%, #0e2639 0%, #0a1d2e 55%, #0a1d2e 100%);
   }
-  /* The still has a light and a dark render; the canvas backdrop is themed to match. */
-  [data-theme="dark"] .still-dark { display: block; }
-  [data-theme="dark"] .still-light { display: none; }
-  [data-theme="dark"] [data-hero-photo] img,
-  [data-theme="dark"] .photo-multiply {
-    mix-blend-mode: normal;
-  }
 
 
   * {
@@ -307,13 +300,7 @@
 [data-theme="dark"] .hairline {
   background: color-mix(in srgb, var(--color-ink) 16%, transparent);
 }
-[data-theme="dark"] [data-hero-photo]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(115% 85% at 55% 42%, transparent 34%, var(--color-porcelain) 82%);
-}
+/* Dark: the portrait keeps its own exposure. Only the edges fade into the page. */
 
 /* Craft pass: one motion language and the small things you feel but do not name */
 :root {
@@ -360,4 +347,16 @@ button {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* Dark theme overrides that must beat utility classes (the base layer loses to utilities) */
+[data-theme="dark"] .photo-multiply {
+  mix-blend-mode: normal !important;
+}
+[data-theme="dark"] .still-dark {
+  display: block !important;
+}
+[data-theme="dark"] .still-light {
+  display: none !important;
 }

@@ -51,12 +51,12 @@ function Stage({ tint }: { tint: string }) {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const ctx = c.getContext("2d")!;
-    const base = dark ? "#0a1d2e" : tint;
+    const base = dark ? "#061423" : tint;
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, 256, 256);
     const g = ctx.createRadialGradient(128, 112, 6, 128, 112, 125);
-    g.addColorStop(0, dark ? "#123049" : "#f4ebdd");
-    g.addColorStop(0.4, dark ? "#0d2437" : "#f8f2e9");
+    g.addColorStop(0, dark ? "#0d2337" : "#f4ebdd");
+    g.addColorStop(0.4, dark ? "#081a29" : "#f8f2e9");
     g.addColorStop(0.72, base);
     g.addColorStop(1, base);
     ctx.fillStyle = g;
@@ -71,6 +71,8 @@ function Stage({ tint }: { tint: string }) {
     const h = 2 * Math.tan((cam.fov * Math.PI) / 360) * dist;
     return { w: h * (size.width / size.height) + 0.4, h: h + 0.4 };
   }, [camera, size.width, size.height]);
+  // In dark the page itself is the backdrop; a painted plane reads as a panel with seams.
+  if (dark) return null;
   return (
     <mesh position={[0, 0, -2.6]} scale={[plane.w, plane.h, 1]}>
       <planeGeometry args={[1, 1]} />
