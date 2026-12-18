@@ -214,7 +214,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             fill
             priority
             sizes="30vw"
-            className="photo-multiply object-cover object-[50%_16%] mix-blend-multiply"
+            className="portrait-fade photo-multiply object-cover object-[50%_16%] mix-blend-multiply"
           />
           <div className="absolute inset-y-0 start-0 w-24 bg-gradient-to-r from-porcelain via-porcelain/80 to-transparent rtl:bg-gradient-to-l" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-porcelain via-porcelain/70 to-transparent" />
@@ -244,6 +244,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           ) : null}
 
           <div data-tooth-stage className="absolute inset-0">
+            <div aria-hidden className="tooth-ground absolute inset-0" />
             <Image
               src={phone ? "/media/tooth-static-m-dark.webp" : "/media/tooth-static-d-dark.webp"}
               alt=""
