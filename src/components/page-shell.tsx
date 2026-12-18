@@ -10,6 +10,7 @@ import Videos from "./videos";
 import Team from "./team";
 import { Area, Guide, International, Technology } from "./sections-mid";
 import Reviews from "./reviews";
+import SmileCheck from "./smile-check";
 import Gallery from "./gallery";
 import Faq from "./faq";
 import Contact from "./contact";
@@ -39,6 +40,7 @@ export default function PageShell({ lang }: { lang: Lang }) {
         <Guide lang={lang} />
         <International lang={lang} />
         <Area lang={lang} />
+        <SmileCheck lang={lang} base={base} />
         <Reviews lang={lang} />
         <SocialBand lang={lang} />
         <Gallery lang={lang} />
