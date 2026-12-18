@@ -38,6 +38,15 @@
     --color-muted: #a7b6c6;
     --color-surface: #0c1d2c;
   }
+  .phi-wash {
+    background: radial-gradient(90% 120% at 8% 0%, #fbf2e6 0%, #f3ede3 55%, #f3ede3 100%);
+  }
+  [data-theme="dark"] .phi-wash {
+    background: radial-gradient(90% 120% at 8% 0%, #0e2639 0%, #0a1d2e 55%, #0a1d2e 100%);
+  }
+  /* The still has a light and a dark render; the canvas backdrop is themed to match. */
+  [data-theme="dark"] .still-dark { display: block; }
+  [data-theme="dark"] .still-light { display: none; }
   [data-theme="dark"] [data-hero-photo] img,
   [data-theme="dark"] .photo-multiply {
     mix-blend-mode: normal;

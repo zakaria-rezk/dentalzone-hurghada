@@ -142,11 +142,7 @@ export function Philosophy({ lang }: { lang: Lang }) {
   const words = t(philosophy.quote, lang).split(" ");
   return (
     <section id="philosophy" className="relative overflow-hidden bg-porcelain-2 py-20 lg:py-28">
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: "radial-gradient(90% 120% at 8% 0%, #fbf2e6 0%, #f3ede3 55%, #f3ede3 100%)" }}
-      />
+      <div aria-hidden className="phi-wash absolute inset-0" />
       <div aria-hidden className="absolute -start-24 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full border border-navy-900/[0.06]" />
       <div className="shell relative">
         <div className="flex items-center gap-3">

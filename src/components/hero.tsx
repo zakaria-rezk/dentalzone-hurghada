@@ -242,7 +242,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             </div>
           ) : null}
 
-          <div className="absolute inset-0">
+          <div data-tooth-stage className="absolute inset-0">
             <Image
               src={phone ? "/media/tooth-static-m.webp" : "/media/tooth-static-d.webp"}
               alt=""
@@ -250,9 +250,10 @@ export default function Hero({ lang }: { lang: Lang }) {
               priority
               unoptimized
               sizes={phone ? "100vw" : "40vw"}
-              className="object-contain transition-opacity duration-500"
+              className="still-light object-contain transition-opacity duration-500"
               style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
             />
+
             {mode === "live" ? (
               <CanvasBoundary>
                 <HeroCanvas

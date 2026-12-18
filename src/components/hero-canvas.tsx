@@ -32,25 +32,39 @@ function Studio() {
 }
 
 /** Cream stage plane, matching the page exactly, so the form has something to sit on. */
+function useDark() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const read = () => setDark(document.documentElement.dataset.theme === "dark");
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, []);
+  return dark;
+}
+
 function Stage({ tint }: { tint: string }) {
   const { size, camera } = useThree();
+  const dark = useDark();
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const ctx = c.getContext("2d")!;
-    ctx.fillStyle = tint;
+    const base = dark ? "#0a1d2e" : tint;
+    ctx.fillStyle = base;
     ctx.fillRect(0, 0, 256, 256);
     const g = ctx.createRadialGradient(128, 112, 6, 128, 112, 125);
-    g.addColorStop(0, "#f4ebdd");
-    g.addColorStop(0.4, "#f8f2e9");
-    g.addColorStop(0.72, tint);
-    g.addColorStop(1, tint);
+    g.addColorStop(0, dark ? "#123049" : "#f4ebdd");
+    g.addColorStop(0.4, dark ? "#0d2437" : "#f8f2e9");
+    g.addColorStop(0.72, base);
+    g.addColorStop(1, base);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
-  }, [tint]);
+  }, [tint, dark]);
   const plane = useMemo(() => {
     const cam = camera as THREE.PerspectiveCamera;
     const dist = Math.abs(cam.position.z) + 2.6;
