@@ -244,23 +244,13 @@ export default function Hero({ lang }: { lang: Lang }) {
 
           <div data-tooth-stage className="absolute inset-0">
             <Image
-              src={phone ? "/media/tooth-static-m.webp" : "/media/tooth-static-d.webp"}
-              alt=""
-              fill
-              priority
-              unoptimized
-              sizes={phone ? "100vw" : "40vw"}
-              className="still-light object-contain transition-opacity duration-500"
-              style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
-            />
-            <Image
               src={phone ? "/media/tooth-static-m-dark.webp" : "/media/tooth-static-d-dark.webp"}
               alt=""
               fill
               priority
               unoptimized
               sizes={phone ? "100vw" : "40vw"}
-              className="still-dark hidden object-contain transition-opacity duration-500"
+              className="still-dark object-contain transition-opacity duration-500"
               style={{ opacity: mode === "live" && toothReady ? 0 : 1 }}
             />
 

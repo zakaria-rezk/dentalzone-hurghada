@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { nav, site, ui } from "@/lib/site";
 import { LANGS, langLabel, langShort, t, type Lang } from "@/lib/types";
-import ThemeToggle from "./theme-toggle";
 
 type SwitcherItem = { lang: Lang; href: string };
 
@@ -127,7 +126,6 @@ export default function Nav({
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <ThemeToggle label={t(ui.theme, lang)} />
             <a
               href={`tel:${site.phone.intl}`}
               className="hidden items-center gap-1.5 text-[12px] font-semibold text-ink/70 transition-colors hover:text-ink lg:flex"

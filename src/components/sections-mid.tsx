@@ -12,7 +12,7 @@ export function Technology({ lang }: { lang: Lang }) {
         className="absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(3,38,78,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(3,38,78,0.05) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(237,243,249,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(237,243,249,0.05) 1px, transparent 1px)",
           backgroundSize: "88px 88px",
         }}
       />

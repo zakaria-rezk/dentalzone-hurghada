@@ -12,13 +12,13 @@
   --color-ember-400: #ff9440;
   --color-ember-200: #ffd3b0;
   --color-ember-100: #ffebd9;
-  --color-porcelain: #faf7f2;
-  --color-porcelain-2: #f3ede3;
-  --color-sand: #e9e1d4;
-  --color-line: #ded4c5;
-  --color-ink: #0a1b2a;
-  --color-surface: #ffffff;
-  --color-muted: #5b6b7b;
+  --color-porcelain: #061423;
+  --color-porcelain-2: #0a1d2e;
+  --color-sand: #102639;
+  --color-line: #1d3448;
+  --color-ink: #edf3f9;
+  --color-surface: #0c1d2c;
+  --color-muted: #a7b6c6;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-instrument), Georgia, serif;
@@ -26,22 +26,9 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-  }
-  [data-theme="dark"] {
     color-scheme: dark;
-    --color-porcelain: #061423;
-    --color-porcelain-2: #0a1d2e;
-    --color-sand: #102639;
-    --color-line: #1d3448;
-    --color-ink: #edf3f9;
-    --color-muted: #a7b6c6;
-    --color-surface: #0c1d2c;
   }
   .phi-wash {
-    background: radial-gradient(90% 120% at 8% 0%, #fbf2e6 0%, #f3ede3 55%, #f3ede3 100%);
-  }
-  [data-theme="dark"] .phi-wash {
     background: radial-gradient(90% 120% at 8% 0%, #0e2639 0%, #0a1d2e 55%, #0a1d2e 100%);
   }
 
@@ -289,18 +276,18 @@
 }
 
 /* Dark theme: overrides that must beat component-layer rules */
-[data-theme="dark"] .btn-outline-dark {
+.btn-outline-dark {
   border-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
   color: var(--color-ink);
 }
-[data-theme="dark"] .btn-outline-dark:hover {
+.btn-outline-dark:hover {
   border-color: var(--color-ink);
   background: color-mix(in srgb, var(--color-ink) 8%, transparent);
 }
-[data-theme="dark"] .hairline {
+.hairline {
   background: color-mix(in srgb, var(--color-ink) 16%, transparent);
 }
-/* Dark: the portrait keeps its own exposure. Only the edges fade into the page. */
+/* The portrait keeps its own exposure; only the edges fade into the page. */
 
 /* Craft pass: one motion language and the small things you feel but do not name */
 :root {
@@ -350,47 +337,38 @@ button {
 }
 
 
-/* Dark theme overrides that must beat utility classes (the base layer loses to utilities) */
-[data-theme="dark"] .photo-multiply {
+/* Portrait and still rules that must beat utility classes */
+.photo-multiply {
   mix-blend-mode: normal !important;
 }
-[data-theme="dark"] .still-dark {
+.still-dark {
   display: block !important;
 }
-[data-theme="dark"] .still-light {
-  display: none !important;
-}
 
 
-/* Dark theme: surfaces that were painted light in light mode */
+/* Section surfaces */
 .review-wash {
-  background: radial-gradient(90% 90% at 20% 0%, #ffffff 0%, #f3ede3 60%, #f3ede3 100%);
-}
-[data-theme="dark"] .review-wash {
   background: radial-gradient(90% 90% at 20% 0%, #0c2133 0%, #08192a 60%, #08192a 100%);
 }
 .panel-wash {
-  background: linear-gradient(180deg, #ffffff 0%, #f7f2ea 45%, #ffffff 100%);
-}
-[data-theme="dark"] .panel-wash {
   background: linear-gradient(180deg, #071726 0%, #0a1f31 45%, #071726 100%);
 }
-[data-theme="dark"] .map-art {
+.map-art {
   filter: invert(1) hue-rotate(180deg) brightness(0.94) saturate(0.8);
 }
-[data-theme="dark"] .team-photo {
+.team-photo {
   -webkit-mask-image: radial-gradient(78% 72% at 50% 38%, #000 34%, rgba(0,0,0,0.55) 68%, transparent 100%);
   mask-image: radial-gradient(78% 72% at 50% 38%, #000 34%, rgba(0,0,0,0.55) 68%, transparent 100%);
 }
 
 
-/* Dark: navy-tinted hairlines and fills disappear on a navy page */
-[data-theme="dark"] .border-navy-900\/15,
-[data-theme="dark"] .border-navy-900\/10,
-[data-theme="dark"] .border-navy-900\/20 {
+/* Hairlines and fills on navy */
+.border-navy-900\/15,
+.border-navy-900\/10,
+.border-navy-900\/20 {
   border-color: color-mix(in srgb, var(--color-ink) 20%, transparent) !important;
 }
-[data-theme="dark"] .bg-navy-900\/8,
-[data-theme="dark"] .bg-navy-900\/10 {
+.bg-navy-900\/8,
+.bg-navy-900\/10 {
   background-color: color-mix(in srgb, var(--color-ink) 10%, transparent) !important;
 }

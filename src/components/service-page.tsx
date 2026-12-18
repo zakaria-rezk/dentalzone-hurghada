@@ -35,7 +35,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
           <div
             aria-hidden
             className="absolute inset-0"
-            style={{ background: "radial-gradient(90% 80% at 88% -10%, #f6efe3 0%, #faf7f2 55%, #faf7f2 100%)" }}
+            style={{ background: "radial-gradient(90% 80% at 88% -10%, #0e2639 0%, #0a1d2e 55%, #0a1d2e 100%)" }}
           />
           <div className="shell relative">
             <Link
