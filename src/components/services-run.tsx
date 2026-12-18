@@ -110,9 +110,9 @@ export default function ServicesRun({ lang, base }: Props) {
                   fill
                   loading="eager"
                   sizes="(max-width: 640px) 78vw, 30vw"
-                  className="object-bottom object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <span className="absolute start-3 top-3 rounded-full bg-navy-900/75 px-2 py-0.5 text-[10px] font-semibold text-white/90" dir="ltr">
+                <span className="absolute bottom-3 end-3 rounded-full bg-navy-900/75 px-2 py-0.5 text-[10px] font-semibold text-white/90" dir="ltr">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
