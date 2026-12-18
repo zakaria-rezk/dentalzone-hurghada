@@ -1,2 +1,2 @@
-/** Shared, render-free scroll signal for the hero 3D scene. */
-export const heroScroll = { p: 0, pointerX: 0, pointerY: 0 };
+/** Shared, render-free pointer signal for the hero 3D scene. */
+export const heroPointer = { x: 0, y: 0 };
