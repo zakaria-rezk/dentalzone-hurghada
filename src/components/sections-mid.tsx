@@ -76,7 +76,7 @@ export function Technology({ lang }: { lang: Lang }) {
 
 export function Guide({ lang }: { lang: Lang }) {
   return (
-    <section id="guide" className="border-t border-line/60 bg-porcelain py-20 lg:py-28">
+    <section id="guide" className="border-t border-line/60 bg-porcelain py-14 lg:py-20">
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -158,7 +158,7 @@ export function Guide({ lang }: { lang: Lang }) {
 
 export function International({ lang }: { lang: Lang }) {
   return (
-    <section id="international" className="relative overflow-hidden bg-porcelain-2 py-20 lg:py-28">
+    <section id="international" className="relative overflow-hidden bg-porcelain-2 py-14 lg:py-20">
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

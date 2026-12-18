@@ -7,7 +7,7 @@ import { t, ta, type Lang } from "@/lib/types";
 export default function Team({ lang, base }: { lang: Lang; base: string }) {
   const others = team.slice(1);
   return (
-    <section id="team" className="relative overflow-hidden border-t border-line/60 bg-porcelain py-20 lg:py-28">
+    <section id="team" className="relative overflow-hidden border-t border-line/60 bg-porcelain py-14 lg:py-20">
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
