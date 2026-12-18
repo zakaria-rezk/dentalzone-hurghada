@@ -128,7 +128,7 @@ export default function Videos({ lang }: { lang: Lang }) {
                   className={`group flex items-center gap-3 rounded-[2px] border p-2.5 text-start transition-colors ${
                     v.id === active.id
                       ? "border-ember-500/50 bg-surface"
-                      : "border-navy-800/10 bg-surface/40 hover:border-navy-800/25 hover:bg-surface/70"
+                      : "border-navy-800/10 bg-surface hover:border-navy-800/25 hover:bg-surface"
                   }`}
                 >
                   <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-[2px] bg-navy-900/10">

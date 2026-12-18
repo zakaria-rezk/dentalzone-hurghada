@@ -89,7 +89,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
               <h2 className="type-h3 text-ink">{t(servicesSection.aboutLabel, lang)}</h2>
               <p className="mt-4 type-body">{t(service.detail, lang)}</p>
 
-              <div className="mt-8 rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+              <div className="mt-8 rounded-[2px] border border-navy-800/10 bg-surface p-5">
                 <div className="type-eyebrow text-ink/40">{t(servicesSection.highlightsLabel, lang)}</div>
                 <ul className="mt-3 space-y-2">
                   {ta(service.highlights, lang).map((h, i) => (
@@ -103,7 +103,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: string }
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+              <div className="rounded-[2px] border border-navy-800/10 bg-surface p-5">
                 <div className="type-eyebrow text-ink/40">{t(servicesSection.pageDoctor, lang)}</div>
                 <div className="mt-2 text-[13.5px] font-semibold text-ink">
                   {service.attribution ? t(service.attribution, lang) : t(servicesSection.pageDoctor, lang)}

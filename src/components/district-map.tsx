@@ -428,7 +428,7 @@ export default function DistrictMap({ lang }: Props) {
         <div className="mt-auto grid grid-cols-2 gap-2.5">
           <a
             href={`tel:${site.phone.intl}`}
-            className="inline-flex items-center justify-center gap-2 rounded-[3px] border border-navy-900/12 bg-surface/70 px-3 py-3 text-[12px] font-semibold text-ink transition-colors hover:border-navy-900/25"
+            className="inline-flex items-center justify-center gap-2 rounded-[3px] border border-navy-900/12 bg-surface px-3 py-3 text-[12px] font-semibold text-ink transition-colors hover:border-navy-900/25"
           >
             <Phone className="h-3.5 w-3.5 text-ember-500" />
             {t(map.call, lang)}

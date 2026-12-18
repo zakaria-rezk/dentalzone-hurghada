@@ -97,7 +97,7 @@ export function Guide({ lang }: { lang: Lang }) {
               key={c.id}
               data-reveal
               data-delay={i * 0.05}
-              className="group relative flex flex-col justify-between rounded-[2px] border border-navy-800/10 bg-surface/50 p-5 transition-colors hover:bg-surface"
+              className="group relative flex flex-col justify-between rounded-[2px] border border-navy-800/10 bg-surface p-5 transition-colors hover:bg-surface"
             >
               <div>
                 <span className="tabular text-[11px] font-semibold text-ember-500">
@@ -158,7 +158,7 @@ export function Guide({ lang }: { lang: Lang }) {
 
 export function International({ lang }: { lang: Lang }) {
   return (
-    <section id="international" className="relative overflow-hidden bg-porcelain-2/60 py-20 lg:py-28">
+    <section id="international" className="relative overflow-hidden bg-porcelain-2 py-20 lg:py-28">
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

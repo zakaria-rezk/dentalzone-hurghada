@@ -31,7 +31,7 @@ export default function Contact({ lang }: { lang: Lang }) {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
-            <div data-reveal className="rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+            <div data-reveal className="rounded-[2px] border border-navy-800/10 bg-surface p-5">
               <div className="flex items-center gap-2 type-eyebrow text-ink/40">
                 <MapPin className="h-3.5 w-3.5 text-ember-500" />
                 {t(contact.addressLabel, lang)}
@@ -63,7 +63,7 @@ export default function Contact({ lang }: { lang: Lang }) {
               <a
                 href={`tel:${site.phone.intl}`}
                 data-reveal
-                className="group rounded-[2px] border border-navy-800/10 bg-surface/60 p-5 transition-colors hover:border-ember-500/40 hover:bg-surface"
+                className="group rounded-[2px] border border-navy-800/10 bg-surface p-5 transition-colors hover:border-ember-500/40 hover:bg-surface"
               >
                 <Phone className="h-4 w-4 text-ember-500" />
                 <div className="mt-3 type-eyebrow text-ink/40">{t(contact.callLabel, lang)}</div>
@@ -80,7 +80,7 @@ export default function Contact({ lang }: { lang: Lang }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-reveal
-                className="group rounded-[2px] border border-navy-800/10 bg-surface/60 p-5 transition-colors hover:border-ember-500/40 hover:bg-surface"
+                className="group rounded-[2px] border border-navy-800/10 bg-surface p-5 transition-colors hover:border-ember-500/40 hover:bg-surface"
               >
                 <MessageCircle className="h-4 w-4 text-ember-500" />
                 <div className="mt-3 type-eyebrow text-ink/40">{t(contact.whatsappLabel, lang)}</div>
@@ -91,7 +91,7 @@ export default function Contact({ lang }: { lang: Lang }) {
               </a>
             </div>
 
-            <div data-reveal className="rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+            <div data-reveal className="rounded-[2px] border border-navy-800/10 bg-surface p-5">
               <div className="flex items-center gap-2 type-eyebrow text-ink/40">
                 <Clock className="h-3.5 w-3.5 text-ember-500" />
                 {t(contact.availability, lang)}

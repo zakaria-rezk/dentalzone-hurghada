@@ -191,7 +191,7 @@ export function Philosophy({ lang }: { lang: Lang }) {
 
 export function SocialBand({ lang }: { lang: Lang }) {
   return (
-    <section className="border-b border-line/70 bg-porcelain-2/60">
+    <section className="border-b border-line/70 bg-porcelain-2">
       <div className="shell grid gap-8 py-14 lg:grid-cols-12 lg:items-center lg:gap-14">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3">

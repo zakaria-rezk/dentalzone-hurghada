@@ -52,7 +52,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     "w-full rounded-[2px] border border-navy-800/15 bg-surface px-3.5 py-2.5 text-[13px] text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ember-500";
 
   return (
-    <div className="rounded-[2px] border border-navy-800/10 bg-surface/70 p-5 sm:p-7">
+    <div className="rounded-[2px] border border-navy-800/10 bg-surface p-5 sm:p-7">
       <h3 className="text-[1.05rem] font-semibold text-ink">{t(form.title, lang)}</h3>
       <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{t(form.intro, lang)}</p>
 

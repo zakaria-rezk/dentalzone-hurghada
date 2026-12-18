@@ -10,7 +10,7 @@ export default function Faq({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<string | null>(faq[0].id);
 
   return (
-    <section id="faq" className="border-t border-line/60 bg-porcelain-2/50 py-20 lg:py-28">
+    <section id="faq" className="border-t border-line/60 bg-porcelain-2 py-20 lg:py-28">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div data-reveal className="flex items-center gap-3">
@@ -20,7 +20,7 @@ export default function Faq({ lang }: { lang: Lang }) {
           <h2 data-reveal className="mt-5 type-h2 text-ink">{t(faqSection.title, lang)}</h2>
           <p data-reveal className="mt-4 type-body">{t(faqSection.intro, lang)}</p>
 
-          <div data-reveal className="mt-8 rounded-[2px] border border-navy-800/10 bg-surface/60 p-5">
+          <div data-reveal className="mt-8 rounded-[2px] border border-navy-800/10 bg-surface p-5">
             <div className="text-[13px] font-semibold text-ink">{t(faqSection.ctaTitle, lang)}</div>
             <p className="mt-2 text-[12px] leading-relaxed text-muted">{t(faqSection.ctaBody, lang)}</p>
             <a

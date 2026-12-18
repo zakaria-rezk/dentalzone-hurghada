@@ -24,7 +24,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
   const caseShot = current.image.includes("/cases/") ? current.image : null;
 
   return (
-    <section id="services" className="relative overflow-hidden bg-porcelain-2/50 py-20 lg:py-28">
+    <section id="services" className="relative overflow-hidden bg-porcelain-2 py-20 lg:py-28">
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -208,7 +208,7 @@ export default function ServicesExplorer({ lang, base }: { lang: Lang; base: str
                   {t(current.detail, lang)}
                 </p>
 
-                <div className="mt-5 rounded-[2px] border border-navy-800/10 bg-surface/60 p-4">
+                <div className="mt-5 rounded-[2px] border border-navy-800/10 bg-surface p-4">
                   <div className="type-eyebrow text-ink/40">
                     {t(servicesSection.highlightsLabel, lang)}
                   </div>

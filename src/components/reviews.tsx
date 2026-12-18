@@ -17,7 +17,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="reviews" className="relative overflow-hidden bg-porcelain-2/70 py-20 lg:py-28">
+    <section id="reviews" className="relative overflow-hidden bg-porcelain-2 py-20 lg:py-28">
       <div aria-hidden className="review-wash absolute inset-0" />
       <div className="shell relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -133,7 +133,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
                     setShowTrans(false);
                   }}
                   className={`flex items-center justify-between gap-4 px-4 py-3.5 text-start transition-colors ${
-                    k === i ? "bg-surface" : "bg-surface/50 hover:bg-surface/80"
+                    k === i ? "bg-surface" : "bg-surface hover:bg-surface"
                   }`}
                 >
                   <div className="min-w-0">
