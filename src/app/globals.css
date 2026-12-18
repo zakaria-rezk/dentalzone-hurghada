@@ -169,13 +169,17 @@
     box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--color-ember-500) 80%, transparent);
   }
   .btn-ember:hover { background: var(--color-ember-600); box-shadow: 0 16px 40px -14px color-mix(in srgb, var(--color-ember-500) 85%, transparent); }
-  .btn-navy { background: var(--color-navy-800); color: #fff; }
-  .btn-navy:hover { background: var(--color-navy-900); }
-  .btn-outline-dark {
-    border: 1px solid color-mix(in srgb, var(--color-navy-800) 24%, transparent);
-    color: var(--color-navy-800);
+  .btn-navy {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
   }
-  .btn-outline-dark:hover { border-color: var(--color-navy-800); background: color-mix(in srgb, var(--color-navy-800) 5%, transparent); }
+  .btn-navy:hover { border-color: color-mix(in srgb, var(--color-ink) 34%, transparent); }
+  .btn-outline-dark {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 24%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-outline-dark:hover { border-color: color-mix(in srgb, var(--color-ink) 45%, transparent); background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
   .btn-outline-light {
     border: 1px solid color-mix(in srgb, #fff 32%, transparent);
     color: #fff;
