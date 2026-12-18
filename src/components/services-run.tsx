@@ -52,6 +52,7 @@ export default function ServicesRun({ lang, base }: Props) {
         setActive((a) => (a === idx ? a : idx));
       });
     };
+    el.scrollLeft = 0;
     el.addEventListener("scroll", sync, { passive: true });
     sync();
     return () => {
