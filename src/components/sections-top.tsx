@@ -57,47 +57,7 @@ export function About({ lang }: { lang: Lang }) {
   return (
     <section id="about" className="relative overflow-hidden bg-porcelain py-20 lg:py-28">
       <div className="shell grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="order-2 lg:order-1 lg:col-span-5">
-          <div data-parallax-scope className="relative">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-navy-900/5">
-              <div data-hero-fade />
-              <Image
-                src="/media/gallery/g-02.webp"
-                alt={
-                  lang === "ar"
-                    ? "د. مكاريوس حشمت مع أحد المرضى داخل العيادة"
-                    : "Dr. Makarious Heshmat with a patient at the clinic"
-                }
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/30 via-transparent to-transparent" />
-            </div>
-            <div
-              data-parallax="0.07"
-              className="absolute -bottom-8 start-[-1.5rem] hidden w-40 overflow-hidden rounded-[2px] border-4 border-porcelain sm:block lg:w-48"
-            >
-              <div className="relative aspect-square">
-                <Image
-                  src="/media/gallery/g-07.webp"
-                  alt={lang === "ar" ? "من داخل عيادة Dental Zone" : "Inside Dental Zone clinic"}
-                  fill
-                  sizes="200px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex items-center gap-3 sm:mt-14">
-              <span className="h-px w-10 bg-ember-500" />
-              <span className="type-eyebrow text-ink/45">
-                {t(site.city, lang)}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="order-1 lg:order-2 lg:col-span-7">
+        <div className="lg:col-span-10">
           <div data-reveal className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
             <span className="type-eyebrow text-ink/50">{t(about.eyebrow, lang)}</span>

@@ -239,6 +239,7 @@ export default function Hero({ lang }: { lang: Lang }) {
               />
               <div className="absolute inset-y-0 start-0 w-24 bg-gradient-to-r from-porcelain via-porcelain/70 to-transparent rtl:bg-gradient-to-l" />
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-porcelain via-porcelain/80 to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-porcelain via-porcelain/70 to-transparent" />
             </div>
           ) : null}
 

@@ -17,7 +17,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="reviews" className="relative overflow-hidden bg-porcelain-2 py-20 lg:py-28">
+    <section id="reviews" className="relative overflow-hidden bg-porcelain-2 py-16 lg:py-20">
       <div aria-hidden className="review-wash absolute inset-0" />
       <div className="shell relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -33,8 +33,8 @@ export default function Reviews({ lang }: { lang: Lang }) {
 
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14">
+          <div className="flex flex-col lg:col-span-7">
             <div className="relative min-h-[19rem] sm:min-h-[16rem]">
               <Quote className="h-8 w-8 text-ember-500/60" />
               <blockquote
@@ -82,7 +82,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
               </div>
             </div>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-auto flex items-center gap-3 pt-6">
               <button
                 type="button"
                 onClick={() => go(-1)}
