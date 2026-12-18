@@ -547,7 +547,7 @@ export const videos = [
       "en": "Lost your teeth while enjoying your vacation in Hurghada? We can help!"
     },
     "src": "/media/videos/video-1.mp4",
-    "poster": "/media/videos/poster-1.jpg"
+    "poster": "/media/videos/frame-1.jpg"
   },
   {
     "id": "video-2-electronic-anesthesia",
@@ -573,7 +573,7 @@ export const videos = [
       "en": "More afraid of the anesthesia needle than the treatment? 😅 Discover how we use electronic anesthesia at Dental Zone for a more comfortable experience! 🦷"
     },
     "src": "/media/videos/video-2.mp4",
-    "poster": "/media/videos/poster-2.jpg"
+    "poster": "/media/videos/frame-2.jpg"
   },
   {
     "id": "video-3-wisdom-tooth",
@@ -599,7 +599,7 @@ export const videos = [
       "en": "Does a wisdom tooth always have to be extracted?! 🤔"
     },
     "src": "/media/videos/video-3.mp4",
-    "poster": "/media/videos/poster-3.jpg"
+    "poster": "/media/videos/frame-3.jpg"
   }
 ];
 export const team = [
