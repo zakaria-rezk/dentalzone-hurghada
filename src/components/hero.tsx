@@ -244,7 +244,6 @@ export default function Hero({ lang }: { lang: Lang }) {
           ) : null}
 
           <div data-tooth-stage className="absolute inset-0">
-            <div aria-hidden className="tooth-ground absolute inset-0" />
             <Image
               src={phone ? "/media/tooth-static-m-dark.webp" : "/media/tooth-static-d-dark.webp"}
               alt=""
